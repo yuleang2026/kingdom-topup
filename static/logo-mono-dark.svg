@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Monochrome Dark (#0F172A) -->
+  <path d="M16 8 L20 12 H18.8 L22.2 15.2 H9.8 L13.2 12 H12 Z" fill="#0F172A"/>
+  <rect x="11.5" y="17.2" width="9" height="36" fill="#0F172A"/>
+  <path d="M40 15 H51 L33.2 34 L51 53 H40 L22.8 34 Z" fill="#0F172A"/>
+  <path d="M47 25 L56 34 L47 43 L38 34 Z" fill="#0F172A"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0d2818"/>
+    </linearGradient>
+    <linearGradient id="gold1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg1)"/>
+  <!-- Subtle Cambodian Lotus & Horizon Geometry -->
+  <circle cx="960" cy="240" r="230" fill="#d97706" fill-opacity="0.06"/>
+  <circle cx="960" cy="240" r="155" fill="#10b981" fill-opacity="0.06"/>
+  <!-- Angkor Temple Minimalist Silhouette on Horizon -->
+  <path d="M680 350 L740 350 L755 315 L775 315 L788 282 L804 315 L830 315 L846 270 L862 315 L895 315 L912 248 L930 220 L948 248 L965 315 L998 315 L1014 270 L1030 315 L1056 315 L1069 282 L1085 315 L1105 315 L1120 350 L1200 350 L1200 400 L680 400 Z" fill="#0f172a" fill-opacity="0.75" stroke="#d97706" stroke-opacity="0.3" stroke-width="1.5"/>
+  <!-- Subtle Lotus Petals Watermark -->
+  <path d="M930 168 C945 135 975 135 990 168 C972 182 948 182 930 168 Z" fill="none" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M902 180 C920 156 942 162 952 184 C934 192 914 190 902 180 Z" fill="none" stroke="#f59e0b" stroke-opacity="0.25" stroke-width="2"/>
+  <path d="M1018 180 C1000 156 978 162 968 184 C986 192 1006 190 1018 180 Z" fill="none" stroke="#f59e0b" stroke-opacity="0.25" stroke-width="2"/>
+  <!-- Editorial Frame Line -->
+  <rect x="28" y="28" width="1144" height="344" rx="18" fill="none" stroke="#d97706" stroke-opacity="0.25" stroke-width="1.5"/>
+  <!-- Clean Typography -->
+  <text x="80" y="102" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="13" fill="#fbbf24" letter-spacing="3.5">CAMBODIA DIGITAL GAME STORE</text>
+  <text x="80" y="176" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="60" fill="#ffffff" letter-spacing="2">KINGDOM <tspan fill="url(#gold1)">TOPUP</tspan></text>
+  <text x="82" y="220" font-family="Inter,Arial,sans-serif" font-weight="400" font-size="21" fill="#cbd5e1">Instant game top-up with Bakong KHQR — simple, transparent, secure.</text>
+  <!-- Clean Subtle Pills -->
+  <rect x="80" y="262" width="160" height="38" rx="8" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16"/>
+  <text x="160" y="286" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="600" font-size="14" fill="#f8fafc">Bakong KHQR</text>
+  <rect x="256" y="262" width="160" height="38" rx="8" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16"/>
+  <text x="336" y="286" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="600" font-size="14" fill="#f8fafc">12+ Popular Games</text>
+  <rect x="432" y="262" width="160" height="38" rx="8" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16"/>
+  <text x="512" y="286" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="600" font-size="14" fill="#f8fafc">24/7 Local Support</text>
+</svg>

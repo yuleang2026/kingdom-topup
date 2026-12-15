@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" width="360" height="64" fill="none">
+  <!-- Executive Rounded Seal -->
+  <rect width="64" height="64" rx="14" fill="#0F172A"/>
+  <path d="M18 10 L21.5 13.5 H20.5 L23.5 16.2 H12.5 L15.5 13.5 H14.5 Z" fill="#D4A843"/>
+  <rect x="14" y="18" width="8" height="32" fill="#F8FAFC"/>
+  <path d="M39.5 16 H49.5 L33.5 33 L49.5 50 H39.5 L24 33 Z" fill="#F8FAFC"/>
+  <path d="M46 25 L54 33 L46 41 L38 33 Z" fill="#D4A843"/>
+
+  <!-- Modern Corporate Wordmark -->
+  <text x="78" y="34" font-family="'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.01em" fill="#0F172A">KINGDOM <tspan fill="#B48327" font-weight="700">TOPUP</tspan></text>
+  <text x="79" y="50" font-family="'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.24em" fill="#64748B">CAMBODIA DIGITAL COMMERCE</text>
+</svg>

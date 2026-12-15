@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Light Surface Seal -->
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Khmer Stepped Prasat Kbal Finial (Heritage Gold) -->
+  <path d="M18 10 L21.5 13.5 H20.5 L23.5 16.2 H12.5 L15.5 13.5 H14.5 Z" fill="#B48327"/>
+
+  <!-- Bold K Vertical Pillar & 45-Degree Chevron (Deep Navy) -->
+  <rect x="14" y="18" width="8" height="32" fill="#0F172A"/>
+  <path d="M39.5 16 H49.5 L33.5 33 L49.5 50 H39.5 L24 33 Z" fill="#0F172A"/>
+
+  <!-- Nested Diamond Core (Heritage Gold) -->
+  <path d="M46 25 L54 33 L46 41 L38 33 Z" fill="#B48327"/>
+</svg>

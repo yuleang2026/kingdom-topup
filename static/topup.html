@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="/static/logo.png" />
+  <title>Top-Up — KINGDOM TOPUP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .khmer-heading {
+      font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif;
+    }
+    .frame {
+      background-color: #FFFFFF;
+      border-radius: 1rem;
+      border: 1px solid #E4E4E7;
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .card {
+      background-color: #FAFAFA;
+      border-radius: 0.75rem;
+      border: 1.5px solid #E4E4E7;
+      padding: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+    .card:hover {
+      border-color: #B48327;
+      background-color: #FEFCE8;
+    }
+    .card.selected {
+      border-color: #B48327;
+      background-color: #FEFCE8;
+      box-shadow: 0 0 0 1px #B48327;
+    }
+    .card img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 0.5rem;
+      shrink: 0;
+    }
+    .ticket-banner {
+      position: absolute;
+      top: -8px;
+      right: 8px;
+      background: #0F172A;
+      color: #D4A843;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    input[type="text"],
+    select.store-input {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #D4D4D8;
+      border-radius: 0.65rem;
+      font-size: 0.92rem;
+      background-color: #FAFAFA;
+      color: #18181B;
+    }
+    input[type="text"]::placeholder { color: #71717A; }
+    input[type="text"]:focus,
+    select.store-input:focus {
+      outline: none;
+      border-color: #B48327;
+      background-color: #FFFFFF;
+    }
+    button.primary-btn {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      border: none;
+    }
+    button.primary-btn:hover:not(:disabled) {
+      background-color: #1E293B;
+    }
+    button.primary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 50;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.75);
+      overflow-y: auto;
+    }
+    .modal-content {
+      background-color: #ffffff;
+      color: #0f172a;
+      margin: 5% auto;
+      padding: 1.75rem;
+      border-radius: 1rem;
+      width: 92%;
+      max-width: 440px;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+    .close {
+      color: #64748b;
+      float: right;
+      font-size: 26px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close:hover { color: #0f172a; }
+    .khqr-frame {
+      width: 260px;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      background-color: #ffffff;
+      margin: 0 auto;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+    .khqr-header {
+      background: #e1232e;
+      height: 3.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .khqr-header-text {
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .khqr-body { padding: 1.25rem; }
+    .khqr-amount { color: #0f172a; font-weight: 800; font-size: 1.5rem; line-height: 1; }
+    .khqr-currency { color: #475569; font-size: 0.75rem; font-weight: 600; }
+    .khqr-divider { border: 1px dashed #cbd5e1; margin-bottom: 1.25rem; }
+    .qr-container { display: flex; justify-content: center; margin: 0.5rem 0; }
+    .loader {
+      border: 3px solid rgba(24,24,27,0.15);
+      border-top: 3px solid #B48327;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header id="storeHeader" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-zinc-200">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-zinc-600 hover:text-zinc-900">
+        <i class="fas fa-arrow-left"></i> All Games
+      </a>
+      <a href="index.html" class="flex items-center gap-2.5">
+        <img src="/static/logo.png" alt="KINGDOM TOPUP Logo" class="h-8 w-8 rounded-lg object-contain" />
+        <h1 id="storeTitle" class="text-base sm:text-lg font-extrabold tracking-tight text-zinc-900">KINGDOM TOPUP</h1>
+      </a>
+      <a href="https://t.me/loriyoungml" target="_blank" rel="noopener noreferrer" class="support-link text-xs font-bold text-[#B48327] hover:text-[#9A6E1E]">
+        <i class="fab fa-telegram-plane mr-1"></i> Support
+      </a>
+    </div>
+  </header>
+
+  <main class="py-7 px-4 flex-grow container mx-auto max-w-4xl">
+    <!-- Game Header -->
+    <section class="frame flex items-center gap-4">
+      <img id="gameIcon" src="https://ik.imagekit.io/mk8c3kthv/Game%20Store/2025071307374292.png?updatedAt=1752367155931" alt="Game Icon" class="h-16 w-16 rounded-2xl border border-zinc-200 object-cover shrink-0" />
+      <div>
+        <h2 id="gameTitle" class="text-xl sm:text-2xl font-extrabold text-zinc-900">Mobile Legends</h2>
+        <p id="gameSubtitle" class="khmer-heading text-zinc-500 text-xs sm:text-sm mt-1">ទិញពេជ្រ Mobile Legends ក្នុងតម្លៃសមរម្យ! តាមរយះអាយឌី ID និង Zone ID របស់អ្នក</p>
+      </div>
+    </section>
+
+    <!-- Step 1 -->
+    <section class="frame">
+      <h3 class="khmer-heading text-zinc-900 text-sm sm:text-base font-bold mb-3">1. បញ្ចូលព័ត៌មានគណនី (Account ID)</h3>
+      <div class="flex flex-col sm:flex-row gap-3 mb-3">
+        <input type="text" id="idInput" placeholder="Player ID" />
+        <input type="text" id="zoneInput" placeholder="Zone ID" />
+        <select id="zoneSelect" class="store-input hidden"></select>
+      </div>
+      <button id="checkUsernameBtn" onclick="checkUsername()" class="w-full py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-xs sm:text-sm transition">
+        Check Username
+      </button>
+      <div id="usernameDisplay" class="mt-3 text-center text-xs sm:text-sm font-semibold"></div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="frame">
+      <h3 class="text-sm sm:text-base font-bold text-zinc-900 mb-4">Popular Packages</h3>
+      <div class="pricing-grid" id="popularGrid"></div>
+    </section>
+
+    <section class="frame">
+      <h3 class="khmer-heading text-sm sm:text-base font-bold text-zinc-900 mb-4">2. ជ្រើសរើសកញ្ចប់ (All Packages)</h3>
+      <div class="pricing-grid" id="packageGrid"></div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="frame space-y-4">
+      <h3 class="khmer-heading text-zinc-900 text-sm sm:text-base font-bold">3. ការទូទាត់ប្រាក់ (Payment)</h3>
+
+      <div class="flex items-center justify-between p-4 rounded-xl border border-zinc-200 bg-zinc-50">
+        <div class="flex items-center gap-3">
+          <img src="https://ik.imagekit.io/mk8c3kthv/Game%20Store/khqr.svg?updatedAt=1755788493799" alt="KHQR" class="h-8 bg-white border border-zinc-200 px-2 py-1 rounded" />
+          <div>
+            <p class="font-bold text-zinc-900 text-sm">Bakong KHQR</p>
+            <p class="text-xs text-zinc-500">ABA, ACLEDA, Wing, or any KHQR app</p>
+          </div>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="khqrCheck" class="sr-only peer" checked>
+          <div class="w-11 h-6 bg-zinc-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0F172A]"></div>
+        </label>
+      </div>
+
+      <div>
+        <label for="promoInput" class="block text-xs font-semibold text-zinc-500 mb-1.5">Promo Code (Optional)</label>
+        <div class="flex gap-2">
+          <input type="text" id="promoInput" placeholder="Enter promo code" class="uppercase" />
+          <button type="button" id="applyPromoBtn" onclick="applyPromo()" class="px-5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs sm:text-sm whitespace-nowrap transition">Apply</button>
+        </div>
+        <p id="promoStatus" class="hidden mt-2 text-xs font-semibold"></p>
+      </div>
+
+      <button onclick="initiatePayment()" id="buyNowBtn" class="primary-btn w-full py-3.5 text-sm sm:text-base" disabled>Buy Now $0.00</button>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white text-zinc-500 py-6 text-center text-xs mt-8">
+    <p>© 2026 KINGDOM TOPUP. Cambodia Digital Game Store.</p>
+  </footer>
+
+  <!-- KHQR Modal -->
+  <div id="bakongModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 class="text-slate-900 text-xl font-bold mb-1">Bakong KHQR Payment</h2>
+      <div id="bakongStatus" class="text-amber-700 mb-3 text-xs font-semibold">Waiting for payment...</div>
+      <div class="text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-700 p-2.5 rounded-lg mb-4" id="countdownTimer">QR expires in: 03:00</div>
+
+      <div class="khqr-frame">
+        <div class="khqr-header"><p class="khqr-header-text">KHQR</p></div>
+        <div class="khqr-body">
+          <p class="text-xs font-semibold text-slate-500 mb-1">KINGDOM TOPUP</p>
+          <div class="flex items-baseline gap-1 mb-3">
+            <p class="khqr-amount" id="khqr-amount">0.00</p>
+            <p class="khqr-currency">USD</p>
+          </div>
+          <hr class="khqr-divider" />
+          <div class="qr-container">
+            <img id="bakongQR" src="" alt="QR Code" style="width: 170px; height: 170px;" />
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 text-center mt-4">Scan with Bakong or any mobile banking app supporting KHQR</p>
+      <div id="delayNoticeBanner" class="hidden mt-3 p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs text-center">
+        Payment verification is taking a little longer. If you already paid, please keep this window open or contact Support.
+      </div>
+      <div class="text-center mt-3">
+        <button type="button" class="text-slate-700 hover:text-amber-600 text-xs font-semibold" onclick="downloadQRCode()">
+          <i class="fas fa-download mr-1"></i> Download QR Code
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invoice Modal -->
+  <div id="invoiceModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeInvoiceModal()">&times;</span>
+      <div class="flex justify-center mb-3">
+        <img src="/static/logo.png" alt="KINGDOM TOPUP Logo" class="h-12 w-12 rounded-xl" />
+      </div>
+      <h2 class="text-slate-900 text-xl font-extrabold mb-4 text-center">Payment Successful</h2>
+      <div class="p-4 border border-slate-200 rounded-xl bg-slate-50 space-y-2 text-sm">
+        <div class="flex justify-between"><span class="font-semibold text-slate-500">Item</span><span class="font-bold text-slate-900" id="invoice-package"></span></div>
+        <div class="flex justify-between"><span class="font-semibold text-slate-500" id="invoice-idlabel">Player ID</span><span class="font-mono text-slate-900" id="invoice-playerid"></span></div>
+        <div id="invoice-zone-row" class="flex justify-between"><span class="font-semibold text-slate-500" id="invoice-zonelabel">Zone ID</span><span class="font-mono text-slate-900" id="invoice-zoneid"></span></div>
+        <div id="invoice-username-row" class="flex justify-between"><span class="font-semibold text-slate-500">Username</span><span class="font-semibold text-slate-900" id="invoice-username"></span></div>
+        <div class="flex justify-between"><span class="font-semibold text-slate-500">Amount Paid</span><span class="font-bold text-emerald-700" id="invoice-amount"></span></div>
+        <div class="flex justify-between"><span class="font-semibold text-slate-500">Transaction ID</span><span class="font-mono text-xs text-slate-700" id="invoice-txid"></span></div>
+        <div class="flex justify-between"><span class="font-semibold text-slate-500">Delivery</span><span class="font-bold" id="invoice-delivery"></span></div>
+      </div>
+      <p id="invoice-delay-hint" class="hidden mt-3 text-xs text-center text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5"></p>
+      <button onclick="closeInvoiceModal()" class="primary-btn w-full mt-5">Done</button>
+    </div>
+  </div>
+
+  <!-- Customer Error / Crash / Delay Alert Popup -->
+  <div id="customerAlertModal" class="modal">
+    <div class="modal-content text-center">
+      <span class="close" onclick="closeCustomerAlert()">&times;</span>
+      <h2 id="alertTitle" class="text-xl font-bold text-slate-900 mb-2">Notice</h2>
+      <p id="alertMessage" class="text-sm text-slate-600 mb-3 leading-relaxed"></p>
+      <p id="alertTxWrap" class="hidden text-xs font-mono bg-slate-100 border border-slate-200 rounded p-2 mb-4 text-slate-800"></p>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button type="button" onclick="closeCustomerAlert()" class="primary-btn w-full text-sm">OK / Try Again</button>
+        <a href="https://t.me/loriyoungml" target="_blank" rel="noopener noreferrer" class="support-link w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm flex items-center justify-center gap-2">
+          <i class="fab fa-telegram-plane"></i> Contact Support
+        </a>
+      </div>
+    </div>
+  </div>
+
+<script>
+  let currentGame = null;
+  let activeMode = 'manual';
+  let storeConfig = null;
+  let selectedPackage = null;
+  let appliedPromo = null;
+  let countdownInterval = null;
+  let paymentPollInterval = null;
+  let currentUsername = "Not Checked";
+  let currentTxId = "";
+
+  const BACKEND_URL = (
+    window.location.protocol === 'file:'
+      ? 'http://127.0.0.1:5000'
+      : window.location.origin
+  ).replace(/\/+$/, '');
+
+  const popularGrid = document.getElementById('popularGrid');
+  const packageGrid = document.getElementById('packageGrid');
+  const buyNowBtn = document.getElementById('buyNowBtn');
+  const bakongModal = document.getElementById('bakongModal');
+  const invoiceModal = document.getElementById('invoiceModal');
+  const usernameDisplay = document.getElementById('usernameDisplay');
+  const idInputEl = document.getElementById('idInput');
+  const zoneInputEl = document.getElementById('zoneInput');
+  const zoneSelectEl = document.getElementById('zoneSelect');
+  const checkUsernameBtn = document.getElementById('checkUsernameBtn');
+
+  function getRequestedGameSlug() {
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = params.get('game');
+    if (fromQuery) return fromQuery.trim().toLowerCase();
+    const pathMatch = window.location.pathname.match(/^\/game\/([^/]+)\/?$/i);
+    if (pathMatch) return decodeURIComponent(pathMatch[1]).toLowerCase();
+    return 'mobile-legends';
+  }
+
+  function createPackageCard(pkg) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.onclick = () => selectPackage(card, pkg);
+
+    if (pkg.hasTicket && pkg.ticketText) {
+      const cleanTag = pkg.ticketText.replace(/[\u{1F300}-\u{1FAFF}]/gu, '').trim();
+      if (cleanTag) {
+        const banner = document.createElement('div');
+        banner.className = 'ticket-banner';
+        banner.textContent = cleanTag;
+        card.appendChild(banner);
+      }
+    }
+
+    const img = document.createElement('img');
+    img.src = pkg.image;
+    img.alt = pkg.name;
+    card.appendChild(img);
+
+    const info = document.createElement('div');
+    info.className = 'text-left min-w-0';
+
+    const nameP = document.createElement('p');
+    nameP.className = 'text-xs sm:text-sm font-semibold text-zinc-900 truncate';
+    nameP.textContent = pkg.name;
+
+    const priceP = document.createElement('p');
+    priceP.className = 'text-[#B48327] font-extrabold text-sm mt-0.5';
+    priceP.textContent = `$${Number(pkg.price).toFixed(2)}`;
+
+    info.append(nameP, priceP);
+    card.appendChild(info);
+
+    return card;
+  }
+
+  function updateBuyButtonText() {
+    if (!selectedPackage) {
+      buyNowBtn.textContent = 'Buy Now $0.00';
+      buyNowBtn.disabled = true;
+      return;
+    }
+    const price = appliedPromo ? Number(appliedPromo.final_amount) : Number(selectedPackage.price);
+    buyNowBtn.textContent = `Buy Now $${price.toFixed(2)}`;
+    buyNowBtn.disabled = false;
+  }
+
+  function selectPackage(cardElement, pkg) {
+    document.querySelectorAll('.card.selected').forEach(c => c.classList.remove('selected'));
+    cardElement.classList.add('selected');
+    selectedPackage = pkg;
+    appliedPromo = null;
+    const promoStatus = document.getElementById('promoStatus');
+    if (promoStatus) promoStatus.classList.add('hidden');
+    updateBuyButtonText();
+  }
+
+  async function applyPromo() {
+    const promoStatus = document.getElementById('promoStatus');
+    const code = (document.getElementById('promoInput')?.value || '').trim().toUpperCase();
+    if (!selectedPackage || !currentGame) {
+      showCustomerAlert({ title: 'Select a Package', message: 'Please select a package first before applying a promo code.' });
+      return;
+    }
+    if (!code) {
+      appliedPromo = null;
+      if (promoStatus) promoStatus.classList.add('hidden');
+      updateBuyButtonText();
+      return;
+    }
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/promo/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ game: currentGame.code, itemCode: selectedPackage.code, promoCode: code })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.valid) {
+        appliedPromo = null;
+        promoStatus.textContent = data.error || 'Invalid promo code';
+        promoStatus.style.color = '#f87171';
+        promoStatus.classList.remove('hidden');
+      } else {
+        appliedPromo = data;
+        promoStatus.textContent = `Applied ${data.code}: -$${Number(data.discount_amount).toFixed(2)} (Total $${Number(data.final_amount).toFixed(2)})`;
+        promoStatus.style.color = '#34d399';
+        promoStatus.classList.remove('hidden');
+      }
+      updateBuyButtonText();
+    } catch (err) {
+      appliedPromo = null;
+      updateBuyButtonText();
+    }
+  }
+
+  function getZoneValue() {
+    if (!currentGame || !currentGame.needs_zone) return '';
+    if (Array.isArray(currentGame.zone_options) && currentGame.zone_options.length > 0) return zoneSelectEl.value.trim();
+    return zoneInputEl.value.trim();
+  }
+
+  function validateInputs(playerId, zoneId) {
+    if (!currentGame) return 'Game catalog is still loading. Please wait.';
+    const idType = currentGame.id_type;
+    if (!playerId) return `Please enter your ${currentGame.id_label}.`;
+    if (idType === 'numeric' && !/^\d{4,20}$/.test(playerId)) return `${currentGame.id_label} must be 4 to 20 digits.`;
+    if (idType === 'username' && !/^[A-Za-z0-9_]{3,24}$/.test(playerId)) return `${currentGame.id_label} must be 3-24 characters (letters, numbers, or _).`;
+    if (idType === 'riot_id' && !/^[^`*\[\]\r\n]{2,24}#[A-Za-z0-9]{2,8}$/.test(playerId)) return `${currentGame.id_label} must look like Name#TAG.`;
+    if (idType === 'tag' && !/^#?[A-Za-z0-9]{4,16}$/.test(playerId)) return `${currentGame.id_label} must look like #2PP89ABC.`;
+    if (currentGame.needs_zone) {
+      if (!zoneId) return `Please enter or select your ${currentGame.zone_label}.`;
+      if (!Array.isArray(currentGame.zone_options) && !/^\d{2,10}$/.test(zoneId)) return `${currentGame.zone_label} must be 2 to 10 digits.`;
+    }
+    return null;
+  }
+
+  function renderPackagesForMode() {
+    if (!currentGame) return;
+    selectedPackage = null;
+    updateBuyButtonText();
+    popularGrid.innerHTML = '';
+    packageGrid.innerHTML = '';
+    const popularSection = popularGrid.closest('section');
+    const popularList = Array.isArray(currentGame.popular_packages) ? currentGame.popular_packages : [];
+    const allList = Array.isArray(currentGame.packages) ? currentGame.packages : [];
+    if (popularList.length === 0 && popularSection) popularSection.classList.add('hidden');
+    else {
+      if (popularSection) popularSection.classList.remove('hidden');
+      popularList.forEach(pkg => popularGrid.appendChild(createPackageCard(pkg)));
+    }
+    allList.forEach(pkg => packageGrid.appendChild(createPackageCard(pkg)));
+  }
+
+  function applyGameConfig(game) {
+    currentGame = game;
+    activeMode = game.active_mode || 'manual';
+    selectedPackage = null;
+    updateBuyButtonText();
+
+    document.title = `${game.name} — KINGDOM TOPUP`;
+    document.getElementById('gameIcon').src = game.icon;
+    document.getElementById('gameIcon').alt = game.name;
+    document.getElementById('gameTitle').textContent = game.name;
+    document.getElementById('gameSubtitle').textContent = game.subtitle_kh || '';
+
+    idInputEl.value = '';
+    idInputEl.placeholder = game.id_placeholder || game.id_label || 'Player ID';
+    idInputEl.inputMode = game.id_type === 'numeric' ? 'numeric' : 'text';
+
+    zoneInputEl.value = '';
+    zoneSelectEl.innerHTML = '';
+
+    if (game.needs_zone) {
+      if (Array.isArray(game.zone_options) && game.zone_options.length > 0) {
+        zoneInputEl.classList.add('hidden');
+        zoneSelectEl.classList.remove('hidden');
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = game.zone_placeholder || `Select ${game.zone_label}`;
+        zoneSelectEl.appendChild(defaultOpt);
+        game.zone_options.forEach(optVal => {
+          const opt = document.createElement('option');
+          opt.value = optVal;
+          opt.textContent = optVal;
+          zoneSelectEl.appendChild(opt);
+        });
+      } else {
+        zoneSelectEl.classList.add('hidden');
+        zoneInputEl.classList.remove('hidden');
+        zoneInputEl.placeholder = game.zone_placeholder || game.zone_label || 'Zone ID';
+        zoneInputEl.inputMode = 'numeric';
+      }
+    } else {
+      zoneInputEl.classList.add('hidden');
+      zoneSelectEl.classList.add('hidden');
+    }
+
+    if (game.nickname_api) checkUsernameBtn.classList.remove('hidden');
+    else checkUsernameBtn.classList.add('hidden');
+    resetUsernameDisplay();
+    renderPackagesForMode();
+  }
+
+  async function applyStoreConfig() {
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/store-config`);
+      if (!res.ok) return;
+      storeConfig = await res.json();
+      const titleEl = document.getElementById('storeTitle');
+      if (titleEl && storeConfig.store_name) titleEl.textContent = storeConfig.store_name;
+      if (storeConfig.logo_url) {
+        document.querySelectorAll('img[alt*="Logo"]').forEach(img => { img.src = storeConfig.logo_url; });
+      }
+      if (storeConfig.support_url) {
+        document.querySelectorAll('.support-link').forEach(a => { a.href = storeConfig.support_url; });
+      }
+    } catch (e) {
+      console.warn('Could not load store config:', e);
+    }
+  }
+
+  function showCustomerAlert({ title = 'Error', message = '', txId = '' }) {
+    const modal = document.getElementById('customerAlertModal');
+    document.getElementById('alertTitle').textContent = title;
+    document.getElementById('alertMessage').textContent = message;
+    const txWrap = document.getElementById('alertTxWrap');
+    if (txId) {
+      txWrap.textContent = `Transaction ID: ${txId}`;
+      txWrap.classList.remove('hidden');
+    } else {
+      txWrap.classList.add('hidden');
+    }
+    modal.style.display = 'block';
+  }
+
+  function closeCustomerAlert() {
+    document.getElementById('customerAlertModal').style.display = 'none';
+  }
+
+  async function loadGameCatalog() {
+    const slug = getRequestedGameSlug();
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/games/${encodeURIComponent(slug)}`);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || 'Game not available right now.');
+      }
+      const game = await res.json();
+      applyGameConfig(game);
+      checkUrlForParams();
+    } catch (err) {
+      usernameDisplay.textContent = err.message || 'Failed to load game packages.';
+      usernameDisplay.style.color = '#f87171';
+      showCustomerAlert({ title: 'Game Unavailable', message: err.message || 'Could not load this game right now.' });
+    }
+  }
+
+  async function checkUsername() {
+    if (!currentGame || !currentGame.nickname_api) return;
+    const id = idInputEl.value.trim();
+    const zone = getZoneValue();
+
+    if (!id || (currentGame.needs_zone && !zone)) {
+      usernameDisplay.textContent = currentGame.needs_zone
+        ? `Please enter both ${currentGame.id_label} and ${currentGame.zone_label}.`
+        : `Please enter your ${currentGame.id_label}.`;
+      usernameDisplay.style.color = '#f87171';
+      currentUsername = 'Error';
+      return;
+    }
+
+    usernameDisplay.innerHTML = '<div class="loader"></div> Checking...';
+    currentUsername = 'Not Checked';
+
+    try {
+      const query = currentGame.needs_zone
+        ? `id=${encodeURIComponent(id)}&zone=${encodeURIComponent(zone)}`
+        : `id=${encodeURIComponent(id)}`;
+      const res = await fetch(`https://api.isan.eu.org/nickname/${encodeURIComponent(currentGame.nickname_api)}?${query}`);
+      if (!res.ok) throw new Error('Network response not ok');
+      const data = await res.json();
+      const name = data.nickname || data.name || data.playerName || data.player_name;
+      if (name) {
+        usernameDisplay.textContent = `Account: ${name}`;
+        usernameDisplay.style.color = '#34d399';
+        currentUsername = name;
+      } else {
+        usernameDisplay.textContent = data.error || 'Username not found.';
+        usernameDisplay.style.color = '#f87171';
+        currentUsername = 'Error';
+      }
+    } catch (err) {
+      usernameDisplay.textContent = 'Could not verify nickname right now (you can still purchase).';
+      usernameDisplay.style.color = '#fbbf24';
+      currentUsername = 'Not Checked';
+    }
+  }
+
+  async function initiatePayment() {
+    if (!selectedPackage) {
+      showCustomerAlert({ title: 'Select a Package', message: 'Please choose a package first.' });
+      return;
+    }
+    const khqrCheck = document.getElementById('khqrCheck');
+    if (khqrCheck && !khqrCheck.checked) {
+      showCustomerAlert({ title: 'Payment Method Required', message: 'Please enable Bakong KHQR Payment before purchasing.' });
+      return;
+    }
+
+    const playerId = idInputEl.value.trim();
+    const zoneId = getZoneValue();
+    const validationError = validateInputs(playerId, zoneId);
+    if (validationError) {
+      showCustomerAlert({ title: 'Check Account Details', message: validationError });
+      return;
+    }
+
+    if (currentGame && currentGame.nickname_api && currentUsername === 'Error') {
+      if (!confirm('Username lookup failed. Do you want to continue anyway?')) return;
+    }
+
+    buyNowBtn.disabled = true;
+    const originalText = buyNowBtn.textContent;
+    buyNowBtn.textContent = 'Creating KHQR...';
+
+    try {
+      const payload = {
+        playerId,
+        zoneId,
+        game: currentGame.code,
+        itemCode: selectedPackage.code,
+        promoCode: appliedPromo ? appliedPromo.code : ''
+      };
+
+      const res = await fetch(`${BACKEND_URL}/api/create-payment`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => null);
+        const msg = errData?.error || (await res.text().catch(() => 'Server error'));
+        const isCrash = res.status >= 500 || errData?.error_code === 'SERVER_CRASH';
+        showCustomerAlert({
+          title: isCrash ? 'System Busy / Error' : 'Order Error',
+          message: isCrash
+            ? `The payment system hit a temporary error (${msg}). No money was charged — please try again or contact Support.`
+            : msg
+        });
+        return;
+      }
+
+      const paymentData = await res.json();
+      if (!paymentData || !paymentData.md5) throw new Error('Invalid payment response from server');
+
+      currentTxId = paymentData.transaction_id || paymentData.md5;
+      const displayAmount = typeof paymentData.amount === 'number' ? paymentData.amount : selectedPackage.price;
+      document.getElementById('khqr-amount').textContent = displayAmount.toFixed(2);
+
+      const qrImg = document.getElementById('bakongQR');
+      if (paymentData.qr_image_base64) qrImg.src = paymentData.qr_image_base64;
+      else if (paymentData.qrCodeUrl) qrImg.src = paymentData.qrCodeUrl;
+      else throw new Error('No QR image returned by backend');
+
+      const statusDisplay = document.getElementById('bakongStatus');
+      statusDisplay.textContent = 'Waiting for payment...';
+      statusDisplay.style.color = '#b45309';
+      const delayBanner = document.getElementById('delayNoticeBanner');
+      if (delayBanner) delayBanner.classList.add('hidden');
+
+      bakongModal.style.display = 'block';
+      startCountdown();
+      checkPaymentStatus(paymentData.md5, currentTxId, displayAmount);
+    } catch (error) {
+      showCustomerAlert({
+        title: 'Connection / Server Error',
+        message: 'Could not reach the payment server (' + (error.message || 'Network error') + '). Please try again.'
+      });
+    } finally {
+      buyNowBtn.textContent = originalText;
+      buyNowBtn.disabled = !selectedPackage;
+    }
+  }
+
+  function checkPaymentStatus(md5Hash, transactionId, paidAmount) {
+    clearInterval(paymentPollInterval);
+    const statusDisplay = document.getElementById('bakongStatus');
+    const delayBanner = document.getElementById('delayNoticeBanner');
+    let isChecking = false;
+    let consecutiveErrors = 0;
+
+    paymentPollInterval = setInterval(async () => {
+      if (bakongModal.style.display === 'none') {
+        clearInterval(paymentPollInterval);
+        return;
+      }
+      if (isChecking) return;
+      isChecking = true;
+
+      try {
+        const response = await fetch(`${BACKEND_URL}/api/check-payment/${encodeURIComponent(md5Hash)}`);
+        const data = await response.json().catch(() => ({}));
+
+        if (data.status === 'SUCCESS' || data.status === 'PAID') {
+          consecutiveErrors = 0;
+          clearInterval(paymentPollInterval);
+          clearInterval(countdownInterval);
+          statusDisplay.textContent = 'Payment successful!';
+          statusDisplay.style.color = '#047857';
+          setTimeout(() => showInvoice(data.transaction_id || transactionId, data.fulfillment_status, data.error_message, paidAmount), 800);
+        } else if (data.status === 'EXPIRED' || response.status === 404) {
+          clearInterval(paymentPollInterval);
+          clearInterval(countdownInterval);
+          closeModal();
+          showCustomerAlert({
+            title: 'QR Payment Expired',
+            message: 'This KHQR code expired after 3 minutes. If you have not paid yet, tap Buy Now to create a new QR. If you already paid, send your Transaction ID to Support.',
+            txId: transactionId
+          });
+        } else if (!response.ok) {
+          throw new Error(data.error || 'Server returned HTTP ' + response.status);
+        } else {
+          consecutiveErrors = 0;
+          if (typeof data.elapsed_seconds === 'number' && data.elapsed_seconds >= 45 && delayBanner) {
+            delayBanner.classList.remove('hidden');
+          }
+        }
+      } catch (error) {
+        consecutiveErrors += 1;
+        if (consecutiveErrors >= 3) {
+          clearInterval(paymentPollInterval);
+          clearInterval(countdownInterval);
+          closeModal();
+          showCustomerAlert({
+            title: 'Connection Interrupted',
+            message: 'We lost connection while checking your payment. If you already scanned & paid, please send your Transaction ID to Support.',
+            txId: transactionId
+          });
+        }
+      } finally {
+        isChecking = false;
+      }
+    }, 3000);
+  }
+
+  function showInvoice(transactionId, fulfillmentStatus, errorMessage, paidAmount) {
+    closeModal();
+    const gameName = currentGame ? currentGame.name : 'Game';
+    document.getElementById('invoice-package').textContent = `${gameName} - ${selectedPackage.name}`;
+    document.getElementById('invoice-idlabel').textContent = currentGame ? currentGame.id_label : 'Player ID';
+    document.getElementById('invoice-playerid').textContent = idInputEl.value.trim();
+
+    const zoneRow = document.getElementById('invoice-zone-row');
+    if (currentGame && currentGame.needs_zone) {
+      zoneRow.style.display = 'flex';
+      document.getElementById('invoice-zonelabel').textContent = currentGame.zone_label;
+      document.getElementById('invoice-zoneid').textContent = getZoneValue();
+    } else {
+      zoneRow.style.display = 'none';
+    }
+
+    const usernameRow = document.getElementById('invoice-username-row');
+    if (currentGame && currentGame.nickname_api && currentUsername && currentUsername !== 'Not Checked') {
+      usernameRow.style.display = 'flex';
+      document.getElementById('invoice-username').textContent = currentUsername;
+    } else {
+      usernameRow.style.display = 'none';
+    }
+
+    const finalAmt = typeof paidAmount === 'number' ? paidAmount : Number(selectedPackage.price);
+    document.getElementById('invoice-amount').textContent = `$${finalAmt.toFixed(2)}`;
+    document.getElementById('invoice-txid').textContent = transactionId;
+
+    const deliveryEl = document.getElementById('invoice-delivery');
+    const delayHint = document.getElementById('invoice-delay-hint');
+    if (fulfillmentStatus === 'AUTO_SUCCESS') {
+      deliveryEl.textContent = 'Auto-Delivered';
+      deliveryEl.style.color = '#047857';
+      delayHint.classList.add('hidden');
+    } else if (fulfillmentStatus === 'AUTO_FAILED_FALLBACK' || fulfillmentStatus === 'ORDER_ERROR') {
+      deliveryEl.textContent = 'Delayed — Switching to Manual';
+      deliveryEl.style.color = '#dc2626';
+      delayHint.textContent = 'Instant delivery was delayed (' + (errorMessage || 'supplier busy') + '). Your payment is safe — our admin has been alerted to deliver it within 5 minutes.';
+      delayHint.classList.remove('hidden');
+    } else {
+      deliveryEl.textContent = 'Manual Top-Up (1-5 mins)';
+      deliveryEl.style.color = '#b45309';
+      delayHint.textContent = 'Your order is in queue (1-5 mins). If delayed over 5 minutes, contact Support with your Transaction ID.';
+      delayHint.classList.remove('hidden');
+    }
+
+    invoiceModal.style.display = 'block';
+  }
+
+  function closeModal() {
+    bakongModal.style.display = 'none';
+    clearInterval(countdownInterval);
+    clearInterval(paymentPollInterval);
+  }
+
+  function closeInvoiceModal() {
+    invoiceModal.style.display = 'none';
+    selectedPackage = null;
+    appliedPromo = null;
+    document.querySelectorAll('.card.selected').forEach(c => c.classList.remove('selected'));
+    updateBuyButtonText();
+  }
+
+  function startCountdown() {
+    let duration = 180;
+    const timerDisplay = document.getElementById('countdownTimer');
+    clearInterval(countdownInterval);
+    timerDisplay.textContent = 'QR expires in: 03:00';
+    countdownInterval = setInterval(() => {
+      const m = String(Math.floor(duration / 60)).padStart(2, '0');
+      const s = String(duration % 60).padStart(2, '0');
+      timerDisplay.textContent = `QR expires in: ${m}:${s}`;
+      if (--duration < 0) {
+        clearInterval(countdownInterval);
+        clearInterval(paymentPollInterval);
+        timerDisplay.textContent = 'QR has expired. Please try again.';
+      }
+    }, 1000);
+  }
+
+  function downloadQRCode() {
+    const qrImage = document.getElementById('bakongQR');
+    if (!qrImage || !qrImage.src || !selectedPackage) return;
+    const link = document.createElement('a');
+    link.href = qrImage.src;
+    link.download = `KINGDOM_TOPUP_QR_${selectedPackage.price.toFixed(2)}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  function checkUrlForParams() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const userId = urlParams.get('id');
+    const zoneId = urlParams.get('zone');
+    if (userId) idInputEl.value = userId;
+    if (zoneId && currentGame && currentGame.needs_zone) {
+      if (Array.isArray(currentGame.zone_options) && currentGame.zone_options.includes(zoneId)) zoneSelectEl.value = zoneId;
+      else zoneInputEl.value = zoneId;
+    }
+    if (userId && currentGame && currentGame.nickname_api && (!currentGame.needs_zone || zoneId)) checkUsername();
+  }
+
+  function resetUsernameDisplay() {
+    currentUsername = 'Not Checked';
+    usernameDisplay.textContent = '';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    applyStoreConfig();
+    loadGameCatalog();
+    idInputEl.addEventListener('input', resetUsernameDisplay);
+    zoneInputEl.addEventListener('input', resetUsernameDisplay);
+    zoneSelectEl.addEventListener('change', resetUsernameDisplay);
+    window.addEventListener('click', (event) => {
+      if (event.target === bakongModal) closeModal();
+      if (event.target === invoiceModal) closeInvoiceModal();
+      if (event.target === document.getElementById('customerAlertModal')) closeCustomerAlert();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        if (bakongModal.style.display === 'block') closeModal();
+        if (invoiceModal.style.display === 'block') closeInvoiceModal();
+        closeCustomerAlert();
+      }
+    });
+  });
+</script>
+</body>
+</html>
