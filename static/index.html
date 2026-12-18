@@ -252,15 +252,15 @@
           <div class="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#2563EB]/20 via-[#06B6D4]/10 to-transparent"></div>
           <div class="relative z-10 h-full max-w-6xl mx-auto px-8 sm:px-14 flex items-center justify-between gap-6">
             <div class="space-y-2 sm:space-y-2.5 max-w-xl">
-              <p class="gamer-font text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#FACC15]" data-i18n="hero1_kicker">
-                ហាងបញ្ចូលពេជ្រហ្គេមផ្លូវការនៅកម្ពុជា • ២៤/៧
+              <p class="text-[11px] sm:text-xs font-bold text-[#FACC15]" data-i18n="hero1_kicker">
+                ហាងបញ្ចូលពេជ្រហ្គេមនៅកម្ពុជា
               </p>
               <h1 class="display-font text-2xl sm:text-3xl lg:text-[2.2rem] text-white leading-[1.65]">
                 <span data-i18n="hero1_title">សូមស្វាគមន៍មកកាន់</span>
                 <span class="block mt-1.5 sm:mt-2 text-[#06B6D4] leading-[1.5]">KINGDOM <span class="text-[#FACC15]">TOPUP</span></span>
               </h1>
               <p class="text-slate-300 text-xs sm:text-sm leading-relaxed" data-i18n="hero1_sub">
-                បញ្ចូលពេជ្រហ្គេមភ្លាមៗ លឿន រហ័ស ទំនុកចិត្ត ១០០% • ទូទាត់តាម ABA, ACLEDA, Wing ឬ Bakong KHQR។
+                បញ្ចូលពេជ្រផ្ទាល់តាម Player ID រហ័ស និងទូទាត់តាម ABA, ACLEDA, Wing ឬ Bakong KHQR។
               </p>
             </div>
             <div class="hidden sm:flex items-center shrink-0 pr-4">
@@ -274,20 +274,20 @@
           <div class="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#DC2626]/20 via-[#FACC15]/10 to-transparent"></div>
           <div class="relative z-10 h-full max-w-6xl mx-auto px-8 sm:px-14 flex items-center justify-between gap-6">
             <div class="space-y-2 sm:space-y-2.5 max-w-xl">
-              <p class="gamer-font text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#22D3EE]">
-                INSTANT AUTO-DELIVERY • ២៤/៧
+              <p class="text-[11px] sm:text-xs font-bold text-[#22D3EE]">
+                បញ្ចូលស្វ័យប្រវត្តិ • ២៤ ម៉ោង
               </p>
               <h2 class="display-font text-2xl sm:text-3xl lg:text-[2.2rem] text-white leading-[1.65]">
                 ទូទាត់រហ័សតាម <span class="text-[#FACC15]">Bakong KHQR</span>
               </h2>
               <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                ផ្ទៀងផ្ទាត់ស្វ័យប្រវត្តិ ៣ វិនាទី • មិនបាច់ប្រើលេខសម្ងាត់គណនីហ្គេមឡើយ។
+                ស្កេនបង់បានគ្រប់ធនាគារ មិនបាច់ផ្តល់លេខសម្ងាត់គណនីហ្គេមឡើយ។
               </p>
             </div>
             <div class="hidden sm:flex items-center gap-5 shrink-0 pr-4">
               <img src="/static/logo.svg" alt="KINGDOM TOPUP Brand Mark" class="h-28 lg:h-32 w-auto object-contain" />
               <div class="border-l border-white/15 pl-5 space-y-1.5">
-                <img src="https://ik.imagekit.io/mk8c3kthv/Game%20Store/khqr.svg?updatedAt=1755788493799" alt="KHQR" class="h-8 w-auto object-contain rounded" />
+                <span class="inline-block px-3 py-1 rounded-md bg-[#DC2626] text-white font-extrabold text-sm tracking-wider">KHQR</span>
                 <p class="text-xs font-bold text-[#FACC15]">ស្វ័យប្រវត្តិ ២៤/៧</p>
                 <p class="text-[11px] text-slate-300">ABA • ACLEDA • Wing</p>
               </div>
@@ -311,29 +311,27 @@
 
     <!-- Popular Games Section (ហ្គេមពេញនិយម) -->
     <section id="popularSection" class="space-y-4">
-      <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
-        <h2 class="display-font text-xl sm:text-2xl text-white flex items-center gap-2.5">
-          <span class="h-7 w-7 rounded-lg bg-[#FACC15]/15 border border-[#FACC15]/35 text-[#FACC15] flex items-center justify-center text-xs"><i class="fas fa-star"></i></span>
+      <div class="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-2.5">
+        <h2 class="display-font text-lg sm:text-xl text-white flex items-center gap-2.5">
+          <span class="h-5 w-1 rounded-full bg-[#FACC15]"></span>
           <span data-i18n="sec_popular">ហ្គេមពេញនិយម</span>
         </h2>
-        <span id="popularCountBadge" class="text-xs font-semibold text-slate-300 bg-[#11192C] border border-white/10 px-3 py-1 rounded-full tabular-nums">0 ហ្គេម</span>
+        <span id="popularCountBadge" class="text-xs font-semibold text-slate-400 tabular-nums">0 ហ្គេម</span>
       </div>
       <div id="popularGrid" class="game-grid"></div>
 
       <!-- Category Divider Line -->
-      <div class="pt-5 flex items-center gap-3" aria-hidden="true">
-        <div class="h-px flex-grow bg-gradient-to-r from-transparent via-blue-500/35 to-white/15"></div>
-        <span class="h-2 w-2 rotate-45 bg-[#FACC15]/70 border border-[#FACC15]"></span>
-        <div class="h-px flex-grow bg-gradient-to-l from-transparent via-blue-500/35 to-white/15"></div>
+      <div class="pt-4" aria-hidden="true">
+        <div class="h-px w-full bg-white/10"></div>
       </div>
     </section>
 
     <!-- All Games Section (ហ្គេមទាំងអស់) -->
     <section id="games" class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-2.5">
         <div class="flex flex-wrap items-center gap-3">
-          <h2 class="display-font text-xl sm:text-2xl text-white flex items-center gap-2.5">
-            <span class="h-7 w-7 rounded-lg bg-[#06B6D4]/15 border border-[#06B6D4]/35 text-[#06B6D4] flex items-center justify-center text-xs"><i class="fas fa-gamepad"></i></span>
+          <h2 class="display-font text-lg sm:text-xl text-white flex items-center gap-2.5">
+            <span class="h-5 w-1 rounded-full bg-[#06B6D4]"></span>
             <span data-i18n="sec_all">ហ្គេមទាំងអស់</span>
           </h2>
           <div id="categoryTabs" class="flex flex-wrap items-center gap-1.5">
@@ -343,7 +341,7 @@
             <button type="button" data-cat="voucher" class="cat-tab px-3 py-1 rounded-full text-xs font-semibold bg-[#11192C] border border-white/10 text-slate-300 hover:text-white transition cursor-pointer" data-i18n="cat_voucher">កាត &amp; កម្មវិធី</button>
           </div>
         </div>
-        <span id="gameCountBadge" class="text-xs font-semibold text-slate-300 bg-[#11192C] border border-white/10 px-3 py-1 rounded-full tabular-nums">កំពុងដំណើរការ...</span>
+        <span id="gameCountBadge" class="text-xs font-semibold text-slate-400 tabular-nums">...</span>
       </div>
 
       <div id="gameGrid" class="game-grid"></div>
@@ -354,10 +352,10 @@
     <section id="liveOrdersSection" class="rounded-2xl border border-white/[0.08] bg-[#11192C]/85 p-4 sm:p-5 space-y-3 overflow-hidden">
       <div class="flex items-center justify-between gap-3">
         <h2 class="display-font text-base sm:text-lg text-white flex items-center gap-2">
-          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span data-i18n="sec_live">ការកម្ម៉ង់ថ្មីៗ (Live Orders)</span>
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span data-i18n="sec_live">ការកម្ម៉ង់ថ្មីៗ</span>
         </h2>
-        <span class="text-[11px] font-semibold text-slate-400" data-i18n="live_sub">បច្ចុប្បន្នភាពផ្ទាល់</span>
+        <span class="text-[11px] font-medium text-slate-400" data-i18n="live_sub">បច្ចុប្បន្នភាពផ្ទាល់</span>
       </div>
       <div class="flex flex-col md:flex-row items-stretch gap-3">
         <div id="latestBuyerSlot" class="md:w-[290px] shrink-0"></div>
@@ -384,33 +382,6 @@
       </a>
       <button type="button" id="closeBuyerToast" aria-label="Close notification" class="text-slate-400 hover:text-white text-base font-bold px-1 cursor-pointer shrink-0">&times;</button>
     </div>
-
-    <!-- Compact 3-Step Top-Up Guide (របៀបបញ្ចូលពេជ្រ) -->
-    <section class="rounded-2xl border border-white/[0.08] bg-[#11192C]/75 p-4 sm:p-5">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="flex items-center gap-3">
-          <span class="gamer-font h-8 w-8 rounded-lg bg-[#2563EB]/20 border border-[#2563EB]/40 text-[#60A5FA] font-bold text-sm flex items-center justify-center shrink-0">01</span>
-          <div class="text-xs">
-            <p class="font-bold text-white">ជ្រើសរើសហ្គេម និងកញ្ចប់</p>
-            <p class="text-slate-400 mt-0.5">ជ្រើសរើសហ្គេមដែលអ្នកចង់បញ្ចូល និងតម្លៃសមរម្យ</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-3">
-          <span class="gamer-font h-8 w-8 rounded-lg bg-[#FACC15]/15 border border-[#FACC15]/35 text-[#FACC15] font-bold text-sm flex items-center justify-center shrink-0">02</span>
-          <div class="text-xs">
-            <p class="font-bold text-white">បញ្ចូល Player ID</p>
-            <p class="text-slate-400 mt-0.5">ប្រើតែ ID គណនីប៉ុណ្ណោះ មិនបាច់ប្រើលេខសម្ងាត់</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-3">
-          <span class="gamer-font h-8 w-8 rounded-lg bg-[#06B6D4]/15 border border-[#06B6D4]/35 text-[#22D3EE] font-bold text-sm flex items-center justify-center shrink-0">03</span>
-          <div class="text-xs">
-            <p class="font-bold text-white">ស្កេន Bakong KHQR</p>
-            <p class="text-slate-400 mt-0.5">ផ្ទៀងផ្ទាត់ស្វ័យប្រវត្តិ និងទទួលពេជ្រភ្លាមៗ ២៤/៧</p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Floating Bottom-Right Telegram Quick Support -->
@@ -450,14 +421,10 @@
           </div>
         </div>
 
-        <!-- Col 3: Bakong KHQR Card (Official KHQR Logo) -->
-        <div class="bg-[#090E1A]/70 backdrop-blur-md border border-white/10 rounded-xl px-4 py-3 flex items-center gap-3.5 shadow-lg md:justify-self-end w-full md:w-auto">
-          <img src="https://ik.imagekit.io/mk8c3kthv/Game%20Store/khqr.svg?updatedAt=1755788493799" alt="KHQR" class="h-8 w-auto object-contain rounded shrink-0" />
-          <div class="text-xs space-y-0.5">
-            <p class="font-bold text-white">ទូទាត់រហ័សតាម Bakong KHQR</p>
-            <p class="text-[11px] text-slate-300">ប្រើបានគ្រប់ធនាគារនៅកម្ពុជា</p>
-            <p class="text-emerald-400 font-semibold text-[11px]">ផ្ទៀងផ្ទាត់ស្វ័យប្រវត្តិ ៣ វិនាទី</p>
-          </div>
+        <!-- Col 3: KHQR Payment Method -->
+        <div class="flex items-center gap-3 md:justify-self-end">
+          <span class="text-xs text-slate-300">ទទួលទូទាត់៖</span>
+          <span class="px-2.5 py-1 rounded bg-[#DC2626] text-white font-bold text-xs tracking-wider">KHQR</span>
         </div>
       </div>
 
@@ -761,33 +728,33 @@
         nav_install: 'ដំឡើង App',
         nav_track: 'ពិនិត្យការកម្ម៉ង់',
         nav_support: 'ជំនួយ',
-        hero1_kicker: 'ហាងបញ្ចូលពេជ្រហ្គេមផ្លូវការនៅកម្ពុជា • ២៤/៧',
+        hero1_kicker: 'ហាងបញ្ចូលពេជ្រហ្គេមនៅកម្ពុជា',
         hero1_title: 'សូមស្វាគមន៍មកកាន់',
-        hero1_sub: 'បញ្ចូលពេជ្រហ្គេមភ្លាមៗ លឿន រហ័ស ទំនុកចិត្ត ១០០% • ទូទាត់តាម ABA, ACLEDA, Wing ឬ Bakong KHQR។',
+        hero1_sub: 'បញ្ចូលពេជ្រផ្ទាល់តាម Player ID រហ័ស និងទូទាត់តាម ABA, ACLEDA, Wing ឬ Bakong KHQR។',
         sec_popular: 'ហ្គេមពេញនិយម',
         sec_all: 'ហ្គេមទាំងអស់',
         cat_all: 'ទាំងអស់',
         cat_action: 'MOBA & បាញ់ប្រហារ',
         cat_rpg: 'RPG & កីឡា',
         cat_voucher: 'កាត & កម្មវិធី',
-        sec_live: 'ការកម្ម៉ង់ថ្មីៗ (Live Orders)',
-        live_sub: 'បច្ចុប្បន្នភាពរៀងរាល់ ១៥ វិនាទី',
+        sec_live: 'ការកម្ម៉ង់ថ្មីៗ',
+        live_sub: 'បច្ចុប្បន្នភាពផ្ទាល់',
       },
       en: {
         nav_install: 'Install App',
         nav_track: 'Track Order',
         nav_support: 'Support',
-        hero1_kicker: 'OFFICIAL CAMBODIA GAME STORE • 24/7',
+        hero1_kicker: 'CAMBODIA GAME TOP-UP STORE',
         hero1_title: 'Welcome to',
-        hero1_sub: 'Instant game diamond top-ups with 100% trust • Pay via ABA, ACLEDA, Wing, or Bakong KHQR.',
+        hero1_sub: 'Direct top-ups by Player ID with ABA, ACLEDA, Wing, and Bakong KHQR.',
         sec_popular: 'Popular Games',
         sec_all: 'All Games',
         cat_all: 'All',
         cat_action: 'MOBA & Shooters',
         cat_rpg: 'RPG & Sports',
         cat_voucher: 'Gift Cards & Apps',
-        sec_live: 'Live Orders',
-        live_sub: 'Updates every 15s',
+        sec_live: 'Recent Orders',
+        live_sub: 'Live updates',
       }
     };
     window.ktLang = localStorage.getItem('kt_lang') === 'en' ? 'en' : 'km';

@@ -294,32 +294,23 @@
 
   <main class="py-8 px-4 sm:px-6 flex-grow container mx-auto max-w-6xl">
     <!-- Game Header -->
-    <section class="frame flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="flex items-center gap-4">
-        <img id="gameIcon" src="https://ik.imagekit.io/mk8c3kthv/Game%20Store/2025071307374292.png?updatedAt=1752367155931" alt="Game Icon" class="h-16 w-16 rounded-2xl border border-white/10 object-cover shrink-0" />
-        <div>
-          <h2 id="gameTitle" class="gamer-font text-xl sm:text-2xl font-bold uppercase text-white">Mobile Legends</h2>
-          <p id="gameSubtitle" class="khmer-heading text-slate-400 text-xs sm:text-sm mt-1">ទិញពេជ្រ Mobile Legends ក្នុងតម្លៃសមរម្យ! តាមរយះអាយឌី ID និង Zone ID របស់អ្នក</p>
-          <div class="flex flex-wrap items-center gap-2 mt-2">
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-semibold"><i class="fas fa-shield-alt text-[10px]"></i> ធានាសុវត្ថិភាព ១០០%</span>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#06B6D4]/15 border border-[#06B6D4]/30 text-[#67E8F9] text-[11px] font-semibold"><i class="fas fa-bolt text-[10px]"></i> បញ្ចូលភ្លាមៗ</span>
-          </div>
+    <section class="frame flex items-center gap-4">
+      <img id="gameIcon" src="/static/logo.svg" alt="Game Icon" class="h-16 w-16 rounded-2xl border border-white/10 object-cover shrink-0" />
+      <div class="min-w-0">
+        <h2 id="gameTitle" class="gamer-font text-xl sm:text-2xl font-bold uppercase text-white">Mobile Legends</h2>
+        <p id="gameSubtitle" class="khmer-heading text-slate-400 text-xs sm:text-sm mt-1">បញ្ចូលពេជ្រផ្ទាល់តាម Player ID និង Zone ID</p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-[11px] font-medium">
+          <span class="inline-flex items-center gap-1.5 text-emerald-400"><i class="fas fa-check-circle text-[10px]"></i> ធានាសុវត្ថិភាព</span>
+          <span class="inline-flex items-center gap-1.5 text-[#67E8F9]"><i class="fas fa-bolt text-[10px]"></i> បញ្ចូលភ្លាមៗ</span>
         </div>
-      </div>
-      <div class="flex items-center gap-2 text-[11px] font-semibold shrink-0">
-        <span id="stepBadge1" class="px-2.5 py-1 rounded-lg bg-[#2563EB]/25 border border-[#2563EB]/50 text-[#93C5FD]">1. គណនី</span>
-        <span class="text-slate-600">→</span>
-        <span id="stepBadge2" class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-slate-400">2. កញ្ចប់</span>
-        <span class="text-slate-600">→</span>
-        <span id="stepBadge3" class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-slate-400">3. KHQR</span>
       </div>
     </section>
 
     <!-- Step 1 -->
     <section class="frame">
-      <h3 class="khmer-heading text-white text-sm sm:text-base font-bold mb-3 flex items-center gap-2.5">
-        <span class="gamer-font inline-flex items-center justify-center h-6 w-6 rounded-md bg-[#2563EB]/20 border border-[#2563EB]/40 text-xs text-[#60A5FA]">01</span>
-        បញ្ចូលព័ត៌មានគណនី (Account ID)
+      <h3 class="khmer-heading text-white text-sm sm:text-base font-bold mb-3 flex items-center gap-2">
+        <span class="gamer-font text-[#FACC15]">1.</span>
+        បញ្ចូលព័ត៌មានគណនី
       </h3>
       <div class="flex flex-col sm:flex-row gap-3 mb-3">
         <input type="text" id="idInput" placeholder="Player ID" />
@@ -346,8 +337,8 @@
     </section>
 
     <section class="frame">
-      <h3 class="khmer-heading text-sm sm:text-base font-bold text-white mb-4 flex items-center gap-2.5">
-        <span class="gamer-font inline-flex items-center justify-center h-6 w-6 rounded-md bg-[#2563EB]/20 border border-[#2563EB]/40 text-xs text-[#60A5FA]">02</span>
+      <h3 class="khmer-heading text-sm sm:text-base font-bold text-white mb-4 flex items-center gap-2">
+        <span class="gamer-font text-[#FACC15]">2.</span>
         ជ្រើសរើសកញ្ចប់ពេជ្រ
       </h3>
       <div class="pricing-grid" id="packageGrid"></div>
@@ -355,15 +346,15 @@
 
     <!-- Step 3 -->
     <section class="frame space-y-4">
-      <h3 class="khmer-heading text-white text-sm sm:text-base font-bold flex items-center gap-2.5">
-        <span class="gamer-font inline-flex items-center justify-center h-6 w-6 rounded-md bg-[#2563EB]/20 border border-[#2563EB]/40 text-xs text-[#60A5FA]">03</span>
-        ការទូទាត់ប្រាក់ (KHQR)
+      <h3 class="khmer-heading text-white text-sm sm:text-base font-bold flex items-center gap-2">
+        <span class="gamer-font text-[#FACC15]">3.</span>
+        ការទូទាត់ប្រាក់
       </h3>
 
       <div id="step3PreCheckout" class="space-y-4">
       <div class="flex items-center justify-between p-4 rounded-xl border border-white/10 bg-[#090B10]">
         <div class="flex items-center gap-3">
-          <img src="https://ik.imagekit.io/mk8c3kthv/Game%20Store/khqr.svg?updatedAt=1755788493799" alt="KHQR" class="h-8 w-auto object-contain rounded shrink-0" />
+          <span class="px-2.5 py-1.5 rounded-lg bg-[#DC2626] text-white font-extrabold text-xs tracking-wider shrink-0">KHQR</span>
           <div>
             <p class="font-bold text-white text-sm">Bakong KHQR</p>
             <p class="text-xs text-slate-400">ABA, ACLEDA, Wing ឬធនាគារ KHQR ទាំងអស់</p>
