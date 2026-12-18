@@ -1,25 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
   <defs>
-    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#064e3b"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-    <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#fde68a"/>
-      <stop offset="100%" stop-color="#d97706"/>
+    <linearGradient id="b2bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090E1A"/>
+      <stop offset="55%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#131C31"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="400" fill="url(#bg2)"/>
-  <!-- Mekong Wave & Mountain Horizon (Cambodian Nature Inspired) -->
-  <path d="M0 320 Q 250 265 520 310 T 1200 285 L 1200 400 L 0 400 Z" fill="#0f172a" fill-opacity="0.55"/>
-  <path d="M0 345 Q 320 305 640 345 T 1200 330 L 1200 400 L 0 400 Z" fill="#0b132b" fill-opacity="0.8"/>
-  <circle cx="1010" cy="145" r="72" fill="#f59e0b" fill-opacity="0.14"/>
-  <circle cx="1010" cy="145" r="46" fill="#fbbf24" fill-opacity="0.22"/>
-  <rect x="28" y="28" width="1144" height="344" rx="18" fill="none" stroke="#34d399" stroke-opacity="0.25" stroke-width="1.5"/>
-  <text x="80" y="102" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="13" fill="#6ee7b7" letter-spacing="3.5">FAST &amp; TRUSTED IN CAMBODIA</text>
-  <text x="80" y="176" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="56" fill="#ffffff" letter-spacing="1.5">PLAY WITHOUT <tspan fill="url(#gold2)">LIMITS</tspan></text>
-  <text x="82" y="220" font-family="Inter,Arial,sans-serif" font-weight="400" font-size="21" fill="#cbd5e1">Mobile Legends, Free Fire, PUBG Mobile, Genshin Impact &amp; more.</text>
-  <rect x="80" y="262" width="210" height="38" rx="8" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.45"/>
-  <text x="185" y="286" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="600" font-size="14" fill="#ecfdf5">Best Local Rates (USD)</text>
+  <rect width="1200" height="420" fill="url(#b2bg)"/>
+  <polygon points="0,0 440,0 320,420 0,420" fill="#DC2626" fill-opacity="0.14"/>
+  <rect x="20" y="20" width="1160" height="380" rx="20" fill="none" stroke="#06B6D4" stroke-opacity="0.32" stroke-width="1.5"/>
+
+  <rect x="72" y="72" width="230" height="32" rx="16" fill="#06B6D4" fill-opacity="0.18" stroke="#06B6D4" stroke-opacity="0.55"/>
+  <text x="187" y="93" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="800" font-size="13" fill="#22D3EE" letter-spacing="1.8">PROMO &amp; INSTANT UID</text>
+
+  <text x="72" y="168" font-family="Chakra Petch,Plus Jakarta Sans,Arial,sans-serif" font-weight="800" font-size="58" fill="#FFFFFF" letter-spacing="1.2">USE CODE <tspan fill="#FACC15">SAVE10</tspan></text>
+  <text x="74" y="218" font-family="Kantumruy Pro,Plus Jakarta Sans,Arial,sans-serif" font-weight="600" font-size="24" fill="#E2E8F0">បញ្ចុះតម្លៃ ១០% ភ្លាមៗ • ទូទាត់តាម ABA, ACLEDA, Wing &amp; KHQR</text>
+  <text x="74" y="255" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="500" font-size="18" fill="#94A3B8">No account password required — 100% safe official direct top-up</text>
+
+  <rect x="72" y="294" width="240" height="48" rx="12" fill="#FACC15"/>
+  <text x="192" y="324" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="800" font-size="16" fill="#090E1A">START TOP-UP →</text>
+
+  <!-- Right Card Preview -->
+  <rect x="810" y="74" width="318" height="272" rx="22" fill="#090E1A" fill-opacity="0.88" stroke="#FACC15" stroke-opacity="0.4"/>
+  <text x="969" y="138" text-anchor="middle" font-family="Chakra Petch,Plus Jakarta Sans,Arial,sans-serif" font-weight="700" font-size="24" fill="#FFFFFF">AUTO KHQR VERIFY</text>
+  <text x="969" y="198" text-anchor="middle" font-family="Chakra Petch,Plus Jakarta Sans,Arial,sans-serif" font-weight="800" font-size="68" fill="#06B6D4">3 SEC</text>
+  <text x="969" y="242" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="600" font-size="16" fill="#94A3B8">Instant Delivery to Player UID</text>
+  <rect x="854" y="274" width="230" height="40" rx="10" fill="#11192C" stroke="#2563EB" stroke-opacity="0.6"/>
+  <text x="969" y="299" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="700" font-size="14" fill="#FACC15">24/7 Cambodia Support</text>
 </svg>

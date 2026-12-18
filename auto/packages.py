@@ -116,4 +116,76 @@ AUTO_PACKAGES = {
             _a_pkg('400', '400 Tokens', 4.89, CURR_TOKENS),
         ],
     },
+    'ea-fc-mobile': {
+        'popular': [_a_pkg('1050', '1050 FC Points', 9.65, CURR_GOLD, 'INSTANT⚡')],
+        'all': [
+            _a_pkg('100', '100 FC Points', 1.05, CURR_GOLD),
+            _a_pkg('520', '520 FC Points', 4.89, CURR_GOLD),
+        ],
+    },
+    'delta-force': {
+        'popular': [_a_pkg('420', '420 Delta Coins', 4.89, CURR_GOLD, 'INSTANT⚡')],
+        'all': [
+            _a_pkg('60', '60 Delta Coins', 1.05, CURR_GOLD),
+            _a_pkg('300', '300 Delta Coins', 4.75, CURR_GOLD),
+        ],
+    },
+    'efootball': {
+        'popular': [_a_pkg('1040', '1040 eFootball Coins', 9.65, CURR_GOLD, 'INSTANT⚡')],
+        'all': [
+            _a_pkg('130', '130 eFootball Coins', 1.05, CURR_GOLD),
+            _a_pkg('550', '550 eFootball Coins', 4.89, CURR_GOLD),
+        ],
+    },
+    'honkai-star-rail': {
+        'popular': [_a_pkg('HSR_PASS', 'Express Supply Pass', 4.70, CURR_PASS, 'INSTANT⚡')],
+        'all': [
+            _a_pkg('60', '60 Oneiric Shards', 1.05, CURR_GOLD),
+            _a_pkg('300', '300+30 Oneiric Shards', 4.70, CURR_GOLD),
+        ],
+    },
+    'wuthering-waves': {
+        'popular': [_a_pkg('WUWA_PASS', 'Lunite Subscription', 4.70, CURR_PASS, 'INSTANT⚡')],
+        'all': [
+            _a_pkg('60', '60 Lunites', 1.05, CURR_GOLD),
+            _a_pkg('300', '300 Lunites', 4.70, CURR_GOLD),
+        ],
+    },
+    'zenless-zone-zero': {
+        'popular': [_a_pkg('ZZZ_PASS', 'Inter-Knot Membership', 4.70, CURR_PASS, 'INSTANT⚡')],
+        'all': [
+            _a_pkg('60', '60 Monochrome', 1.05, CURR_GOLD),
+            _a_pkg('300', '300 Monochrome', 4.70, CURR_GOLD),
+        ],
+    },
+    '8-ball-pool': {
+        'popular': [_a_pkg('250_CASH', '250 Cash', 4.89, CURR_GOLD, 'INSTANT⚡')],
+        'all': [
+            _a_pkg('50_CASH', '50 Cash', 1.95, CURR_GOLD),
+            _a_pkg('120_CASH', '120 Cash', 3.80, CURR_GOLD),
+        ],
+    },
+    'arena-breakout': {
+        'popular': [_a_pkg('635', '635 Bonds', 9.65, CURR_GOLD, 'INSTANT⚡')],
+        'all': [
+            _a_pkg('60', '60 Bonds', 1.05, CURR_GOLD),
+            _a_pkg('310', '310 Bonds', 4.89, CURR_GOLD),
+        ],
+    },
+    'roblox-gift-card': {
+        'popular': [_a_pkg('RGC_10', '$10 Roblox Gift Card', 10.50, CURR_GOLD, 'INSTANT⚡')],
+        'all': [_a_pkg('RGC_5', '$5 Roblox Gift Card', 5.40, CURR_GOLD)],
+    },
+    'telegram-premium': {
+        'popular': [_a_pkg('TG_3M', 'Premium 3 Months', 13.00, CURR_PASS, 'INSTANT⚡')],
+        'all': [_a_pkg('TG_1M', 'Premium 1 Month', 5.00, CURR_PASS)],
+    },
+    'steam-wallet': {
+        'popular': [_a_pkg('STM_10', '$10 Steam Wallet', 10.60, CURR_PASS, 'INSTANT⚡')],
+        'all': [_a_pkg('STM_5', '$5 Steam Wallet', 5.50, CURR_PASS)],
+    },
+    'google-play': {
+        'popular': [_a_pkg('GP_10', '$10 Google Play (US)', 10.70, CURR_PASS, 'INSTANT⚡')],
+        'all': [_a_pkg('GP_5', '$5 Google Play (US)', 5.50, CURR_PASS)],
+    },
 }

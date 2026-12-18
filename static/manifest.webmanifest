@@ -1,0 +1,19 @@
+{
+  "name": "KINGDOM TOPUP",
+  "short_name": "KINGDOM TOPUP",
+  "description": "ហាងបញ្ចូលពេជ្រហ្គេម និងកូដហ្គេមរហ័សនៅកម្ពុជា • ២៤/៧ Bakong KHQR",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090E1A",
+  "theme_color": "#090E1A",
+  "icons": [
+    {
+      "src": "/static/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

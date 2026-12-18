@@ -17,12 +17,11 @@
 - **Brand Name:** `KINGDOM TOPUP` (focused on Cambodia).
 - **Visual Direction:** Real-production Cambodian Digital Commerce / Fintech — **strictly NO gaming/esports shield, NO anime, NO neon/bright pink, NO AI-looking gradients**.
 - **Approved Color Palette:**
-  - Background Canvas: `#F8FAFC` (Clean Off-White)
-  - Card Surfaces: `#FFFFFF` with `#E2E8F0` border
-  - Primary Dark / Typography / Hero Banner: `#0F172A` (Deep Slate Navy)
-  - Primary Accent: `#B48327` / `#D4A843` (Muted Khmer Heritage Gold)
-- **Approved Logo Concept (`static/logo.png`):**
-  - Studio-grade flat 2-color (`#0F172A` Deep Slate Navy + `#C59B27` Heritage Gold on `#FFFFFF`) minimalist vector mark uniting the **3-Tower Angkor Wat** silhouette, **Khmer Kbach** negative-space curves, a bold **Upward Top-Up Chevron**, and a **classic flat-top faceted Game Top-Up Diamond** in the center.
+  - Background Canvas: `#0B1120` (Deep Royal Navy)
+  - Card Surfaces: `#131C31` with `rgba(37,99,235,0.3)` border
+  - Bold Store Colors: Royal Blue (`#2563EB`), Crimson Red (`#DC2626`), Vivid Yellow (`#FACC15`), Pure White (`#FFFFFF`), plus Electric Cyan (`#06B6D4`) for the Game Diamond
+- **Approved Logo Concept (`static/logo.svg`, `static/logo-lockup.svg`, `static/logo-light.svg`):**
+  - Exact user-provided crisp vector Red Shield (`#DC2626`/`#B91C1C`) + White `K` + `KINGDOM TOPUP` lockup (`kingdom-c2`), with the top flame replaced by a symmetrical **Khmer Kbach 3-Petal Lotus Crown** (`#FACC15` / `#B91C1C`) on a pedestal band.
 
 ## 4. Key Implementation & Gotchas
 - **Cached Theme in SQLite (`data/payments.db`):**

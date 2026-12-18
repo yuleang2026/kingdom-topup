@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="gpbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="40" fill="url(#gpbg)"/>
+  <!-- Official 4-Color Play Prism -->
+  <g transform="translate(64, 42)">
+    <path d="M8 10 C4 14 2 20 2 28 L2 144 C2 152 4 158 8 162 L76 86 Z" fill="#00D2FF"/>
+    <path d="M8 10 L76 86 L104 56 L22 10 C15 6 11 7 8 10 Z" fill="#00F076"/>
+    <path d="M8 162 C11 165 15 166 22 162 L104 116 L76 86 Z" fill="#FF3A44"/>
+    <path d="M104 56 L76 86 L104 116 L132 100 C142 94 142 78 132 72 Z" fill="#FFC900"/>
+  </g>
+  <rect x="44" y="198" width="168" height="34" rx="10" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-opacity="0.5"/>
+  <text x="128" y="220" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="16" fill="#34D399" letter-spacing="1">GOOGLE PLAY</text>
+</svg>

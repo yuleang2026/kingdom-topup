@@ -1,5 +1,6 @@
 import base64
 import csv
+import hashlib
 import hmac
 import io
 import json
@@ -14,6 +15,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from functools import wraps
 
+import qrcode
 import requests
 from flask import Flask, Response, jsonify, redirect, request, send_from_directory, session
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -60,11 +62,21 @@ def _load_dotenv(path):
 _load_dotenv(os.path.join(BASE_DIR, '.env'))
 
 app = Flask(__name__)
-app.secret_key = os.getenv('FLASK_SECRET_KEY') or secrets.token_hex(32)
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE='Lax',
+)
+if os.getenv('ADMIN_PASSWORD', '') in ('', 'admin1234', 'change_me_1234'):
+    logger.warning('SECURITY WARNING: Set a strong ADMIN_PASSWORD in .env before exposing /admin publicly.')
+if not os.getenv('BAKONG_TOKEN', '').strip():
+    logger.warning('BAKONG_TOKEN is not set in .env; dynamic KHQR generation works locally, but payment verification requires BAKONG_TOKEN.')
 
 BAKONG_ID = os.getenv('BAKONG_ID', 'pich_panhavuth@aclb')
-MERCHANT_NAME = os.getenv('MERCHANT_NAME', 'voth')
-KUNCHHUN_API_URL = os.getenv('KUNCHHUN_API_URL', 'https://api.kunchhunlichhean.org').rstrip('/')
+MERCHANT_NAME = os.getenv('MERCHANT_NAME', 'KINGDOM TOPUP')
+MERCHANT_CITY = os.getenv('MERCHANT_CITY', 'Phnom Penh')
+BAKONG_TOKEN = os.getenv('BAKONG_TOKEN', '').strip()
+BAKONG_API_URL = os.getenv('BAKONG_API_URL', 'https://api-bakong.nbc.gov.kh').rstrip('/')
+KUNCHHUN_API_URL = os.getenv('KUNCHHUN_API_URL', '').rstrip('/')
 
 ICT_TIMEZONE = timezone(timedelta(hours=7))
 PAYMENT_TTL_SECONDS = 180
@@ -72,15 +84,15 @@ DELAY_THRESHOLD_SECONDS = 300
 
 DEFAULT_THEME = {
     'store_name': 'KINGDOM TOPUP',
-    'logo_url': '/static/logo.png',
+    'logo_url': '/static/logo.svg',
     'banner_urls': [
         '/static/banner.svg',
         '/static/banner-2.svg',
     ],
     'support_url': 'https://t.me/loriyoungml',
-    'primary_color': '#0F172A',
-    'accent_color': '#B48327',
-    'bg_color': '#F8FAFC',
+    'primary_color': '#DC2626',
+    'accent_color': '#FACC15',
+    'bg_color': '#0B1120',
     'grid_cols': 4,
     'show_banner': True,
 }
@@ -111,8 +123,14 @@ def get_db():
     return conn
 
 
+_INITIALIZED_DB_PATH = None
+
+
 def init_db():
     """Create and migrate all tables (payments, settings, game_settings, expenses, package_overrides)."""
+    global _INITIALIZED_DB_PATH
+    if _INITIALIZED_DB_PATH == DB_PATH and os.path.exists(DB_PATH):
+        return
     with get_db() as conn:
         conn.execute(
             """
@@ -215,9 +233,27 @@ def init_db():
                 'INSERT OR IGNORE INTO game_settings (slug, enabled, sort_order) VALUES (?, 1, ?)',
                 (slug, idx),
             )
+    _INITIALIZED_DB_PATH = DB_PATH
 
 
 init_db()
+
+
+def _resolve_secret_key():
+    env_key = os.getenv('FLASK_SECRET_KEY', '').strip()
+    if env_key:
+        return env_key
+    init_db()
+    with get_db() as conn:
+        row = conn.execute("SELECT value FROM settings WHERE key = 'flask_secret_key'").fetchone()
+        if row and row['value']:
+            return row['value']
+        generated = secrets.token_hex(32)
+        conn.execute("INSERT OR REPLACE INTO settings (key, value) VALUES ('flask_secret_key', ?)", (generated,))
+    return generated
+
+
+app.secret_key = _resolve_secret_key()
 
 
 def get_effective_fulfillment_mode():
@@ -322,46 +358,127 @@ def admin_required(fn):
 
 @app.after_request
 def add_cors_headers(response):
-    response.headers['Access-Control-Allow-Origin'] = '*'
-    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization'
-    response.headers['Access-Control-Allow-Methods'] = 'GET, POST, DELETE, OPTIONS'
+    if not request.path.startswith('/api/admin/'):
+        response.headers['Access-Control-Allow-Origin'] = '*'
+        response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization'
+        response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
     return response
 
 
-def create_qr_external(amount, bakongid, merchantname):
-    """Generate QR code from external API."""
-    url = f"{KUNCHHUN_API_URL}/khqr/create"
-    params = {
-        'amount': f"{amount:.2f}",
-        'bakongid': bakongid,
-        'merchantname': merchantname,
-    }
+def _khqr_tlv(tag, value):
+    """Encode one EMVCo / NBC KHQR TLV field."""
+    val_str = str(value)
+    return f"{tag}{len(val_str):02d}{val_str}"
+
+
+def _crc16_ccitt(data_str):
+    """Compute EMVCo CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF)."""
+    crc = 0xFFFF
+    for byte in data_str.encode('utf-8'):
+        crc ^= byte << 8
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF if (crc & 0x8000) else (crc << 1) & 0xFFFF
+    return f"{crc:04X}"
+
+
+def generate_bakong_khqr_local(amount, bakongid, merchantname='KINGDOM TOPUP', city='Phnom Penh'):
+    """Build an official NBC Dynamic KHQR payload, md5 hash, and styled KHQR image using bakong_khqr."""
+    clean_name = re.sub(r'[^\x20-\x7e]', '', str(merchantname or 'KINGDOM TOPUP')).strip()[:25].upper() or 'KINGDOM TOPUP'
+    clean_city = re.sub(r'[^\x20-\x7e]', '', str(city or 'Phnom Penh')).strip()[:15] or 'Phnom Penh'
+    bill_no = f"KT-{uuid.uuid4().hex[:10].upper()}"
     try:
-        response = requests.get(url, params=params, timeout=10)
-        response.raise_for_status()
-        logger.info(f"Create QR API response: {response.text}")
-        return response.json()
-    except (requests.RequestException, json.JSONDecodeError) as e:
-        logger.error(f"Error calling create_qr API: {e}")
-        return None
+        from bakong_khqr import KHQR
+        khqr = KHQR(BAKONG_TOKEN or 'offline')
+        khqr_resp = khqr.create_qr(
+            account_id=bakongid,
+            merchant_name=clean_name,
+            merchant_city=clean_city,
+            amount=round(float(amount), 2),
+            currency='USD',
+            store_label=clean_name,
+            phone_number=os.getenv('STORE_PHONE', '85500000000'),
+            bill_number=bill_no,
+            terminal_label='Web-01',
+        )
+        khqr_str = str(khqr_resp)
+        md5_hash = khqr.generate_md5(khqr_str)
+        qr_b64 = khqr.qr_image(khqr_str, format='base64_uri')
+        return {'md5': md5_hash, 'qr': qr_b64, 'khqr_string': khqr_str, 'qr_image_base64': qr_b64, 'merchant': clean_name}
+    except Exception as e:
+        logger.warning(f"bakong_khqr fallback to local TLV: {e}")
+
+    now_ms = int(time.time() * 1000)
+    exp_ms = now_ms + (10 * 60 * 1000)
+    amt_str = f"{float(amount):.2f}".rstrip('0').rstrip('.')
+    payload_no_crc = (
+        _khqr_tlv('00', '01')
+        + _khqr_tlv('01', '12')
+        + _khqr_tlv('29', _khqr_tlv('00', bakongid))
+        + _khqr_tlv('52', '5999')
+        + _khqr_tlv('53', '840')
+        + _khqr_tlv('54', amt_str)
+        + _khqr_tlv('58', 'KH')
+        + _khqr_tlv('59', clean_name)
+        + _khqr_tlv('60', clean_city)
+        + _khqr_tlv('62', _khqr_tlv('01', bill_no))
+        + _khqr_tlv('99', _khqr_tlv('00', now_ms) + _khqr_tlv('01', exp_ms))
+        + '6304'
+    )
+    khqr_str = payload_no_crc + _crc16_ccitt(payload_no_crc)
+    md5_hash = hashlib.md5(khqr_str.encode('utf-8')).hexdigest()
+
+    qr = qrcode.QRCode(version=None, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=8, border=2)
+    qr.add_data(khqr_str)
+    qr.make(fit=True)
+    img = qr.make_image(fill_color='#000000', back_color='#FFFFFF')
+    buf = io.BytesIO()
+    img.save(buf, format='PNG')
+    qr_b64 = 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
+    return {'md5': md5_hash, 'qr': qr_b64, 'khqr_string': khqr_str, 'qr_image_base64': qr_b64, 'merchant': clean_name}
+
+
+def create_qr_external(amount, bakongid, merchantname):
+    """Generate dynamic Bakong KHQR locally (or via custom relay if configured)."""
+    if KUNCHHUN_API_URL:
+        url = f"{KUNCHHUN_API_URL}/khqr/create"
+        params = {'amount': f"{amount:.2f}", 'bakongid': bakongid, 'merchantname': merchantname}
+        try:
+            response = requests.get(url, params=params, timeout=8)
+            response.raise_for_status()
+            data = response.json()
+            if isinstance(data, dict) and data.get('md5'):
+                return data
+        except (requests.RequestException, json.JSONDecodeError) as e:
+            logger.warning(f"External QR relay failed, using local Bakong KHQR: {e}")
+    return generate_bakong_khqr_local(amount, bakongid, merchantname, MERCHANT_CITY)
 
 
 def check_payment_external(md5, bakongid):
-    """Check if payment has been completed via external API."""
-    url = f"{KUNCHHUN_API_URL}/check_by_md5"
-    params = {
-        'md5': md5,
-        'bakongid': bakongid,
-    }
-    try:
-        response = requests.get(url, params=params, timeout=10)
-        response.raise_for_status()
-        data = response.json()
-        logger.info(f"Check Payment API response: {data}")
-        return data.get('responseCode') == 0
-    except (requests.RequestException, json.JSONDecodeError) as e:
-        logger.error(f"Error calling check_payment API: {e}")
-        return False
+    """Check if payment has been completed via Bakong Open API (or optional external relay)."""
+    if BAKONG_TOKEN:
+        try:
+            res = requests.post(
+                f"{BAKONG_API_URL}/v1/check_transaction_by_md5",
+                headers={'Authorization': f'Bearer {BAKONG_TOKEN}', 'Content-Type': 'application/json'},
+                json={'md5': md5},
+                timeout=8,
+            )
+            if res.status_code == 200:
+                body = res.json()
+                return body.get('responseCode') == 0 and bool(body.get('data'))
+            logger.warning(f"Bakong Open API HTTP {res.status_code}: {res.text[:160]}")
+        except (requests.RequestException, json.JSONDecodeError) as e:
+            logger.error(f"Error calling Bakong Open API: {e}")
+    if KUNCHHUN_API_URL:
+        url = f"{KUNCHHUN_API_URL}/check_by_md5"
+        try:
+            response = requests.get(url, params={'md5': md5, 'bakongid': bakongid}, timeout=8)
+            response.raise_for_status()
+            data = response.json()
+            return data.get('responseCode') == 0
+        except (requests.RequestException, json.JSONDecodeError) as e:
+            logger.error(f"Error calling check_payment API: {e}")
+    return False
 
 
 def fetch_qr_data_uri(qr_image_url):
@@ -497,19 +614,51 @@ def track_order(query):
             """,
             (q, q),
         ).fetchall()
-    results = [
-        {
+    is_trx_lookup = q.upper().startswith('TRX')
+    results = []
+    for r in rows:
+        pid = str(r['player_id'] or '')
+        display_pid = pid if is_trx_lookup else (f"{pid[:2]}***{pid[-2:]}" if len(pid) > 4 else '***')
+        results.append({
             'transaction_id': r['transaction_id'],
             'game': r['game'],
-            'player_id': r['player_id'],
+            'player_id': display_pid,
             'item_name': r['item_name'],
             'amount': round(float(r['amount']), 2),
             'status': r['status'],
             'fulfillment_status': r['fulfillment_status'],
             'created_at_str': datetime.fromtimestamp(r['created_at'], ICT_TIMEZONE).strftime('%Y-%m-%d %H:%M:%S'),
-        }
-        for r in rows
-    ]
+        })
+    return jsonify({'orders': results})
+
+
+@app.route('/api/orders/recent', methods=['GET', 'OPTIONS'])
+def recent_orders():
+    """Return latest 8 orders with masked player IDs for the public live-orders feed."""
+    if request.method == 'OPTIONS':
+        return '', 204
+    init_db()
+    with get_db() as conn:
+        rows = conn.execute(
+            """
+            SELECT game, player_id, item_name, amount, status, fulfillment_status, created_at
+            FROM payments
+            ORDER BY created_at DESC LIMIT 8
+            """
+        ).fetchall()
+    results = []
+    for r in rows:
+        pid = str(r['player_id'] or '')
+        masked = f"{pid[:2]}***{pid[-2:]}" if len(pid) > 4 else '***'
+        results.append({
+            'game': r['game'],
+            'masked_player': masked,
+            'item_name': r['item_name'],
+            'amount': round(float(r['amount']), 2),
+            'status': r['status'],
+            'fulfillment_status': r['fulfillment_status'],
+            'created_at_str': datetime.fromtimestamp(r['created_at'], ICT_TIMEZONE).strftime('%H:%M:%S'),
+        })
     return jsonify({'orders': results})
 
 
@@ -668,9 +817,9 @@ def create_payment():
         }), 200
 
     except Exception as e:
-        logger.error(f"Internal server error in create_payment: {e}")
+        logger.exception(f"Internal server error in create_payment: {e}")
         return jsonify({
-            'error': f'Server error: {e}',
+            'error': 'Payment creation failed temporarily. Please try again.',
             'status': 'ERROR',
             'error_code': 'SERVER_CRASH',
         }), 500
@@ -737,7 +886,7 @@ def check_payment(md5_hash):
                 if payment_data.get('promo_code'):
                     with get_db() as conn:
                         conn.execute(
-                            'UPDATE promo_codes SET uses = uses + 1 WHERE code = ?',
+                            'UPDATE promo_codes SET uses = uses + 1 WHERE code = ? AND (max_uses = 0 OR uses < max_uses)',
                             (payment_data['promo_code'],),
                         )
                 if payment_data['fulfillment_mode'] == 'auto':
@@ -777,28 +926,44 @@ def check_payment(md5_hash):
         })
 
     except Exception as e:
-        logger.error(f"Internal server error in check_payment for {md5_hash}: {e}")
+        logger.exception(f"Internal server error in check_payment for {md5_hash}: {e}")
         return jsonify({
-            'error': f'Server error: {e}',
+            'error': 'Payment verification encountered an error. Please retry.',
             'status': 'ERROR',
             'error_code': 'SERVER_CRASH',
         }), 500
 
 
-# --- ADMIN PANEL API ROUTES ---
+# ponytail: single-process in-memory failed-login throttle (resets on restart / per worker)
+_ADMIN_LOGIN_FAILS = {}
+
 
 @app.route('/api/admin/login', methods=['POST', 'OPTIONS'])
 def admin_login():
     if request.method == 'OPTIONS':
         return '', 204
+    ip = request.remote_addr or 'unknown'
+    now = time.time()
+    rec = _ADMIN_LOGIN_FAILS.get(ip)
+    if rec and rec['until'] > now:
+        return jsonify({'error': 'Too many failed login attempts. Try again in 1 minute.'}), 429
+
     data = request.get_json(silent=True) or {}
     username = str(data.get('username', '')).strip()
     password = str(data.get('password', ''))
 
     if verify_admin_credentials(username, password):
+        _ADMIN_LOGIN_FAILS.pop(ip, None)
         session['admin_logged_in'] = True
         session['admin_user'] = username
         return jsonify({'ok': True, 'username': username})
+
+    fails = (rec['count'] + 1) if (rec and now - rec['last'] < 300) else 1
+    _ADMIN_LOGIN_FAILS[ip] = {
+        'count': fails,
+        'last': now,
+        'until': now + 60 if fails >= 5 else 0,
+    }
     return jsonify({'error': 'Invalid username or password'}), 401
 
 
@@ -1289,6 +1454,14 @@ def admin_retry_auto_order(md5_hash):
             (f_status, note, err_msg, md5_hash),
         )
     return jsonify({'ok': f_status == 'AUTO_SUCCESS', 'fulfillment_status': f_status, 'note': note})
+
+
+@app.route('/sw.js', methods=['GET'])
+def service_worker():
+    """Serve PWA service worker from origin root scope."""
+    resp = send_from_directory(app.static_folder, 'sw.js', mimetype='application/javascript')
+    resp.headers['Cache-Control'] = 'no-cache'
+    return resp
 
 
 @app.route('/health', methods=['GET'])

@@ -263,4 +263,154 @@ MANUAL_PACKAGES = {
             _m_pkg('10000', '10000 Wild Cores', 90.00, CURR_WC),
         ],
     },
+    'ea-fc-mobile': {
+        'popular': [
+            _m_pkg('FC_PASS', 'Star Pass', 9.25, CURR_PASS, 'STAR PASS⭐'),
+            _m_pkg('1050', '1050 FC Points', 9.25, CURR_GOLD, 'HOT🔥'),
+        ],
+        'all': [
+            _m_pkg('100', '100 FC Points', 0.95, CURR_GOLD),
+            _m_pkg('520', '520 FC Points', 4.60, CURR_GOLD),
+            _m_pkg('2200', '2200 FC Points', 18.50, CURR_GOLD),
+            _m_pkg('5750', '5750 FC Points', 45.50, CURR_GOLD),
+            _m_pkg('12000', '12000 FC Points', 90.00, CURR_GOLD),
+        ],
+    },
+    'delta-force': {
+        'popular': [
+            _m_pkg('DF_PASS', 'Genesis Pass', 6.50, CURR_PASS, 'SEASON PASS🎫'),
+            _m_pkg('420', '420 Delta Coins', 4.60, CURR_GOLD, 'HOT🔥'),
+        ],
+        'all': [
+            _m_pkg('60', '60 Delta Coins', 0.95, CURR_GOLD),
+            _m_pkg('300', '300 Delta Coins', 4.50, CURR_GOLD),
+            _m_pkg('980', '980 Delta Coins', 13.80, CURR_GOLD),
+            _m_pkg('1980', '1980 Delta Coins', 27.50, CURR_GOLD),
+            _m_pkg('3280', '3280 Delta Coins', 45.50, CURR_GOLD),
+            _m_pkg('6480', '6480 Delta Coins', 89.00, CURR_GOLD),
+        ],
+    },
+    'efootball': {
+        'popular': [
+            _m_pkg('1040', '1040 eFootball Coins', 9.25, CURR_GOLD, 'BEST VALUE💎'),
+            _m_pkg('2130', '2130 eFootball Coins', 18.40, CURR_GOLD, 'HOT🔥'),
+        ],
+        'all': [
+            _m_pkg('130', '130 eFootball Coins', 0.95, CURR_GOLD),
+            _m_pkg('300', '300 eFootball Coins', 2.75, CURR_GOLD),
+            _m_pkg('550', '550 eFootball Coins', 4.60, CURR_GOLD),
+            _m_pkg('3250', '3250 eFootball Coins', 27.50, CURR_GOLD),
+            _m_pkg('5700', '5700 eFootball Coins', 45.50, CURR_GOLD),
+        ],
+    },
+    'honkai-star-rail': {
+        'popular': [
+            _m_pkg('HSR_PASS', 'Express Supply Pass', 4.45, CURR_PASS, '30 DAYS🌙'),
+            _m_pkg('1980', '1980 Oneiric Shards', 27.50, CURR_CRYSTAL, 'BONUS💎'),
+        ],
+        'all': [
+            _m_pkg('60', '60 Oneiric Shards', 0.95, CURR_CRYSTAL),
+            _m_pkg('300', '300+30 Oneiric Shards', 4.45, CURR_CRYSTAL),
+            _m_pkg('980', '980+110 Oneiric Shards', 13.80, CURR_CRYSTAL),
+            _m_pkg('3280', '3280+600 Oneiric Shards', 45.50, CURR_CRYSTAL),
+            _m_pkg('6480', '6480+1600 Oneiric Shards', 88.00, CURR_CRYSTAL),
+        ],
+    },
+    'wuthering-waves': {
+        'popular': [
+            _m_pkg('WUWA_PASS', 'Lunite Subscription', 4.45, CURR_PASS, '30 DAYS🌙'),
+            _m_pkg('1980', '1980 Lunites', 27.50, CURR_CRYSTAL, 'HOT🔥'),
+        ],
+        'all': [
+            _m_pkg('60', '60 Lunites', 0.95, CURR_CRYSTAL),
+            _m_pkg('300', '300 Lunites', 4.45, CURR_CRYSTAL),
+            _m_pkg('980', '980 Lunites', 13.80, CURR_CRYSTAL),
+            _m_pkg('3280', '3280 Lunites', 45.50, CURR_CRYSTAL),
+            _m_pkg('6480', '6480 Lunites', 88.00, CURR_CRYSTAL),
+        ],
+    },
+    'zenless-zone-zero': {
+        'popular': [
+            _m_pkg('ZZZ_PASS', 'Inter-Knot Membership', 4.45, CURR_PASS, '30 DAYS🌙'),
+            _m_pkg('1980', '1980 Monochrome', 27.50, CURR_CRYSTAL, 'HOT🔥'),
+        ],
+        'all': [
+            _m_pkg('60', '60 Monochrome', 0.95, CURR_CRYSTAL),
+            _m_pkg('300', '300 Monochrome', 4.45, CURR_CRYSTAL),
+            _m_pkg('980', '980 Monochrome', 13.80, CURR_CRYSTAL),
+            _m_pkg('3280', '3280 Monochrome', 45.50, CURR_CRYSTAL),
+            _m_pkg('6480', '6480 Monochrome', 88.00, CURR_CRYSTAL),
+        ],
+    },
+    '8-ball-pool': {
+        'popular': [
+            _m_pkg('8BP_PRO', 'Pool Pass', 4.60, CURR_PASS, 'POOL PASS🎱'),
+            _m_pkg('250_CASH', '250 Cash', 4.60, CURR_GOLD, 'HOT🔥'),
+        ],
+        'all': [
+            _m_pkg('50_CASH', '50 Cash', 1.85, CURR_GOLD),
+            _m_pkg('120_CASH', '120 Cash', 3.60, CURR_GOLD),
+            _m_pkg('550_CASH', '550 Cash', 9.25, CURR_GOLD),
+            _m_pkg('1250_CASH', '1250 Cash', 18.40, CURR_GOLD),
+        ],
+    },
+    'arena-breakout': {
+        'popular': [
+            _m_pkg('AB_PASS', 'Battle Pass', 4.60, CURR_PASS, 'PASS🎫'),
+            _m_pkg('635', '635 Bonds', 9.25, CURR_GOLD, 'HOT🔥'),
+        ],
+        'all': [
+            _m_pkg('60', '60 Bonds', 0.95, CURR_GOLD),
+            _m_pkg('310', '310 Bonds', 4.60, CURR_GOLD),
+            _m_pkg('1280', '1280 Bonds', 18.40, CURR_GOLD),
+            _m_pkg('3250', '3250 Bonds', 45.50, CURR_GOLD),
+            _m_pkg('6550', '6550 Bonds', 89.00, CURR_GOLD),
+        ],
+    },
+    'roblox-gift-card': {
+        'popular': [
+            _m_pkg('RGC_10', '$10 Roblox Gift Card', 10.20, CURR_ROBUX, 'HOT🔥'),
+            _m_pkg('RGC_25', '$25 Roblox Gift Card', 25.00, CURR_ROBUX, 'POPULAR⭐'),
+        ],
+        'all': [
+            _m_pkg('RGC_5', '$5 Roblox Gift Card', 5.20, CURR_ROBUX),
+            _m_pkg('RGC_50', '$50 Roblox Gift Card', 49.50, CURR_ROBUX),
+            _m_pkg('RGC_100', '$100 Roblox Gift Card', 98.00, CURR_ROBUX),
+        ],
+    },
+    'telegram-premium': {
+        'popular': [
+            _m_pkg('TG_3M', 'Premium 3 Months', 12.50, CURR_PASS, 'POPULAR⭐'),
+            _m_pkg('TG_12M', 'Premium 12 Months', 32.00, CURR_PASS, 'BEST VALUE💎'),
+        ],
+        'all': [
+            _m_pkg('TG_1M', 'Premium 1 Month', 4.80, CURR_PASS),
+            _m_pkg('TG_6M', 'Premium 6 Months', 18.50, CURR_PASS),
+            _m_pkg('TG_100S', '100 Telegram Stars', 2.20, CURR_GOLD),
+            _m_pkg('TG_500S', '500 Telegram Stars', 9.90, CURR_GOLD),
+            _m_pkg('TG_1000S', '1000 Telegram Stars', 19.20, CURR_GOLD),
+        ],
+    },
+    'steam-wallet': {
+        'popular': [
+            _m_pkg('STM_10', '$10 Steam Wallet', 10.30, CURR_PASS, 'HOT🔥'),
+            _m_pkg('STM_20', '$20 Steam Wallet', 20.40, CURR_PASS, 'POPULAR⭐'),
+        ],
+        'all': [
+            _m_pkg('STM_5', '$5 Steam Wallet', 5.25, CURR_PASS),
+            _m_pkg('STM_50', '$50 Steam Wallet', 50.00, CURR_PASS),
+            _m_pkg('STM_100', '$100 Steam Wallet', 99.00, CURR_PASS),
+        ],
+    },
+    'google-play': {
+        'popular': [
+            _m_pkg('GP_10', '$10 Google Play (US)', 10.40, CURR_PASS, 'HOT🔥'),
+            _m_pkg('GP_25', '$25 Google Play (US)', 25.50, CURR_PASS, 'POPULAR⭐'),
+        ],
+        'all': [
+            _m_pkg('GP_5', '$5 Google Play (US)', 5.30, CURR_PASS),
+            _m_pkg('GP_15', '$15 Google Play (US)', 15.50, CURR_PASS),
+            _m_pkg('GP_50', '$50 Google Play (US)', 50.50, CURR_PASS),
+        ],
+    },
 }

@@ -26,7 +26,8 @@ diamond-store/
 │   ├── topup.html          # Universal game top-up page (ID check, packages, promo, KHQR, invoice)
 │   ├── brand-kit.html      # Brand & Logo Kit showcase
 │   ├── panel-core.js       # Shared Admin Panel logic (finance, games, theme, promos, alerts)
-│   ├── logo.png            # Primary logo (Angkor 3-Tower + Kbach + Upward Top-Up Chevron + Diamond)
+│   ├── logo-wordmark.png   # Primary AAA Game Company Logo (Angkor-Kbach Blade Crown + Cyan Diamond + KINGDOM TOPUP)
+│   ├── logo.png            # Compact Symbol Icon / Favicon (Angkor-Diamond Mark)
 │   ├── logo-light.svg      # Light surface logo
 │   ├── logo-mono-dark.svg  # Monochrome dark logo (#18181B)
 │   ├── logo-mono-light.svg # Monochrome light logo (#FFFFFF)
@@ -86,5 +87,6 @@ Each fulfillment mode (`manual` or `auto`) serves its own panel:
 
 ## Brand Identity (`KINGDOM TOPUP`)
 
-- **Palette:** Clean Canvas `#F8FAFC` | Surface White `#FFFFFF` | Deep Slate Navy `#0F172A` | Khmer Heritage Gold `#B48327` / `#D4A843`
-- **Logo Concept:** **K-Diamond & Khmer Prasat Monogram** (bold 45° `K` chevron embracing a Heritage Gold Diamond, crowned by a stepped Khmer Prasat Kbal finial on `#0F172A`).
+- **Palette:** Deep Royal Navy `#0B1120` | Card `#131C31` | Royal Blue `#2563EB` | Crimson Red `#DC2626` | Vivid Yellow `#FACC15` | Diamond Cyan `#06B6D4` | White `#FFFFFF`
+- **Typography:** `Chakra Petch` (Gaming Display Headings) + `Plus Jakarta Sans` (UI/Numbers) + `Kantumruy Pro` (Khmer)
+- **Logo Concept:** Crisp 2-tone Red Shield (`#DC2626` / `#B91C1C`) + White `K` + symmetrical **Khmer Kbach Lotus Crown** (`#FACC15`) icon (`static/logo.svg`) paired with `KINGDOM TOPUP` vector lockup (`static/logo-lockup.svg` / `static/logo-light.svg`).

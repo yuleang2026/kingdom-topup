@@ -1,21 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="km">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" type="image/png" href="/static/logo.png" />
-  <title>KINGDOM TOPUP — Cambodia Game Store</title>
+  <meta name="theme-color" content="#090E1A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KINGDOM TOPUP" />
+  <link rel="manifest" href="/static/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/static/logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg" />
+  <title>KINGDOM TOPUP — ហាងបញ្ចូលពេជ្រហ្គេមនៅកម្ពុជា</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&family=Koulen&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
   <style>
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
     body {
       font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
-      background-color: #F8FAFC;
-      color: #0F172A;
+      background-color: #090E1A;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.16), transparent),
+        radial-gradient(ellipse 50% 40% at 85% 15%, rgba(6, 182, 212, 0.08), transparent);
+      color: #F8FAFC;
+      -webkit-font-smoothing: antialiased;
+    }
+    .gamer-font {
+      font-family: 'Oxanium', 'Chakra Petch', 'Kantumruy Pro', sans-serif;
+      letter-spacing: 0.025em;
+    }
+    .display-font {
+      font-family: 'Oxanium', 'Koulen', 'Kantumruy Pro', sans-serif;
+      letter-spacing: 0.015em;
+      line-height: 1.65;
     }
     .khmer {
-      font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
+    }
+    .tactile-btn {
+      transition: transform 140ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .tactile-btn:active {
+      transform: scale(0.97);
     }
     .game-grid {
       display: grid;
@@ -28,150 +57,441 @@
         gap: 1.125rem;
       }
     }
-    @media (min-width: 1024px) {
+    @media (min-width: 768px) {
       .game-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.25rem;
+        gap: 1rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .game-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 1rem;
       }
     }
     .game-card {
-      background-color: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 1rem;
-      overflow: hidden;
+      position: relative;
+      background-color: #11192C;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top-color: rgba(255, 255, 255, 0.14);
+      border-radius: 0.95rem;
+      padding: 0.55rem;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       text-decoration: none;
+      cursor: pointer;
+      transition: transform 180ms var(--ease-out), border-color 180ms ease, box-shadow 200ms var(--ease-out), background-color 180ms ease;
     }
     .game-card:hover {
-      transform: translateY(-4px);
-      border-color: #B48327;
-      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+      background-color: #16223B;
+      border-color: rgba(250, 204, 21, 0.6);
+    }
+    .game-card:active {
+      background-color: #1A2847;
+    }
+    .game-card:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px #090E1A, 0 0 0 4px #06B6D4;
+    }
+    .game-thumb-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.7rem;
+      background-color: #0B1120;
     }
     .game-thumb {
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      background-color: #F1F5F9;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeScroll 55s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    .live-orders-track {
+      display: flex;
+      gap: 0.75rem;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeScroll 38s linear infinite;
+    }
+    .live-orders-viewport:hover .live-orders-track {
+      animation-play-state: paused;
+    }
+    @keyframes orderPopIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .order-pop-in {
+      animation: orderPopIn 220ms var(--ease-out) both;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .game-card, .game-thumb, .tactile-btn {
+        transition: none !important;
+      }
+      .game-card:hover, .game-card:hover .game-thumb {
+        transform: none !important;
+      }
+      .marquee-track, .live-orders-track, .order-pop-in {
+        animation: none !important;
+      }
+    }
+    .footer-textured {
+      position: relative;
+      overflow: hidden;
+      background-color: #090E1A;
+    }
+    .footer-textured::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      background-image: url('/static/kbach-footer.jpg');
+      background-size: 760px auto;
+      background-repeat: repeat-x;
+      background-position: center top;
+      filter: blur(1.6px) contrast(1.08);
+      opacity: 0.62;
+      pointer-events: none;
+    }
+    .footer-textured::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 14, 26, 0.25) 0%, rgba(9, 14, 26, 0.72) 100%);
+      pointer-events: none;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Store Navbar -->
-  <header id="storeHeader" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-zinc-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 shrink-0">
-        <img src="/static/logo.png" alt="KINGDOM TOPUP Logo" class="h-9 w-9 rounded-lg object-contain" />
-        <span id="storeTitle" class="text-zinc-900 font-extrabold text-base sm:text-lg tracking-tight">KINGDOM TOPUP</span>
+  <header id="storeHeader" class="sticky top-0 z-40 bg-[#090E1A]/85 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="index.html" class="flex items-center gap-2 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]">
+        <img src="/static/logo.svg" alt="KINGDOM TOPUP Logo" class="h-8 w-8 sm:h-10 sm:w-10 object-contain" />
+        <span id="storeTitle" class="gamer-font font-bold text-white text-sm sm:text-xl tracking-tight uppercase">KINGDOM <span class="text-[#FACC15]">TOPUP</span></span>
       </a>
 
       <div class="hidden sm:flex flex-grow max-w-md relative">
-        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
         <input
           id="gameSearch"
           type="search"
-          placeholder="Search Mobile Legends, Free Fire, PUBG..."
-          class="w-full pl-9 pr-4 py-2 rounded-lg bg-slate-100 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#B48327] focus:bg-white transition"
+          aria-label="ស្វែងរកហ្គេម"
+          placeholder="ស្វែងរកហ្គេម (MLBB, Free Fire, PUBG...)"
+          class="w-full pl-9 pr-4 py-2 rounded-xl bg-[#11192C] border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#06B6D4] focus:ring-2 focus:ring-cyan-500/20 transition"
         />
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <button type="button" id="openTrackNavBtn" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 transition">
-          <i class="fas fa-receipt mr-1"></i> Track Order
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" id="installAppBtn" class="hidden tactile-btn px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold text-[#090E1A] bg-[#06B6D4] hover:bg-[#22D3EE] cursor-pointer">
+          <i class="fas fa-download sm:mr-1"></i><span class="hidden sm:inline" data-i18n="nav_install">ដំឡើង App</span>
         </button>
-        <a href="https://t.me/loriyoungml" target="_blank" rel="noopener noreferrer" class="support-link bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg transition">
-          <i class="fab fa-telegram-plane mr-1"></i> Support
+        <button type="button" id="langToggleBtn" class="tactile-btn px-2 sm:px-2.5 py-2 rounded-xl text-xs font-bold text-[#FACC15] bg-white/[0.05] border border-white/10 hover:bg-white/[0.09] cursor-pointer" title="Switch Language">
+          <i class="fas fa-globe sm:mr-1"></i><span id="langToggleLabel">ខ្មែរ</span>
+        </button>
+        <button type="button" id="openTrackNavBtn" aria-label="ពិនិត្យការកម្ម៉ង់" class="tactile-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 bg-white/[0.05] border border-white/10 hover:bg-white/[0.09] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] cursor-pointer">
+          <i class="fas fa-receipt text-[#06B6D4] sm:mr-1.5"></i><span class="hidden sm:inline" data-i18n="nav_track">ពិនិត្យការកម្ម៉ង់</span>
+        </button>
+        <a href="https://t.me/loriyoungml" target="_blank" rel="noopener noreferrer" class="support-link tactile-btn bg-[#DC2626] hover:bg-[#EF4444] text-white font-bold text-xs sm:text-sm px-2.5 sm:px-4 py-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]">
+          <i class="fab fa-telegram-plane mr-1 sm:mr-1.5"></i><span data-i18n="nav_support">ជំនួយ</span>
         </a>
       </div>
     </div>
   </header>
 
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+  <!-- Full-Width Continuous Seamless Khmer Marquee Bar -->
+  <div class="marquee-wrap w-full bg-[#0D1528] border-b border-white/[0.07] overflow-hidden py-2.5 text-xs sm:text-sm font-medium text-slate-200 select-none">
+    <div class="marquee-track khmer">
+      <div class="flex items-center shrink-0">
+        <span class="inline-flex items-center gap-2 pr-10 whitespace-nowrap"><span class="text-[#FACC15] text-[10px]">◆</span>សូមស្វាគមន៍មកកាន់ <strong class="text-white font-bold">KINGDOM TOPUP</strong> — តម្លៃសមរម្យ លឿនរហ័ស ទំនុកចិត្ត ១០០%</span>
+        <span class="inline-flex items-center gap-2 pr-10 whitespace-nowrap"><span class="text-[#06B6D4] text-[10px]">◆</span>បញ្ចូលពេជ្រផ្ទាល់តាម Player ID មិនបាច់ប្រើលេខសម្ងាត់</span>
+        <span class="inline-flex items-center gap-2 pr-10 whitespace-nowrap"><span class="text-[#FACC15] text-[10px]">◆</span>ទូទាត់ ២៤/៧ តាម ABA, ACLEDA, Wing &amp; Bakong KHQR</span>
+        <span class="inline-flex items-center gap-2 pr-10 whitespace-nowrap"><span class="text-[#06B6D4] text-[10px]">◆</span>តម្លៃពិសេសសម្រាប់អ្នកលេងហ្គេមនៅកម្ពុជា • សុវត្ថិភាព ១០០%</span>
+        <span class="inline-flex items-center gap-2 pr-10 whitespace-nowrap"><span class="text-[#FACC15] text-[10px]">◆</span>សូមស្វាគមន៍មកកាន់ <strong class="text-white font-bold">KINGDOM TOPUP</strong> — តម្លៃសមរម្យ លឿនរហ័ស ទំនុកចិត្ត ១០០%</span>
+        <span class="inline-flex items-center gap-2 pr-10 whitespace-nowrap"><span class="text-[#06B6D4] text-[10px]">◆</span>ទូទាត់ ២៤/៧ តាម ABA, ACLEDA, Wing &amp; Bakong KHQR</span>
+      </div>
+      <div class="flex items-center shrink-0" aria-hidden="true">
+        <span class="inline-flex items-center gap-2 pr-10 whitespace-nowrap"><span class="text-[#FACC15] text-[10px]">◆</span>សូមស្វាគមន៍មកកាន់ <strong class="text-white font-bold">KINGDOM TOPUP</strong> — តម្លៃសមរម្យ លឿនរហ័ស ទំនុកចិត្ត ១០០%</span>
+        <span class="inline-flex items-center gap-2 pr-10 whitespace-nowrap"><span class="text-[#06B6D4] text-[10px]">◆</span>បញ្ចូលពេជ្រផ្ទាល់តាម Player ID មិនបាច់ប្រើលេខសម្ងាត់</span>
+        <span class="inline-flex items-center gap-2 pr-10 whitespace-nowrap"><span class="text-[#FACC15] text-[10px]">◆</span>ទូទាត់ ២៤/៧ តាម ABA, ACLEDA, Wing &amp; Bakong KHQR</span>
+        <span class="inline-flex items-center gap-2 pr-10 whitespace-nowrap"><span class="text-[#06B6D4] text-[10px]">◆</span>តម្លៃពិសេសសម្រាប់អ្នកលេងហ្គេមនៅកម្ពុជា • សុវត្ថិភាព ១០០%</span>
+        <span class="inline-flex items-center gap-2 pr-10 whitespace-nowrap"><span class="text-[#FACC15] text-[10px]">◆</span>សូមស្វាគមន៍មកកាន់ <strong class="text-white font-bold">KINGDOM TOPUP</strong> — តម្លៃសមរម្យ លឿនរហ័ស ទំនុកចិត្ត ១០០%</span>
+        <span class="inline-flex items-center gap-2 pr-10 whitespace-nowrap"><span class="text-[#06B6D4] text-[10px]">◆</span>ទូទាត់ ២៤/៧ តាម ABA, ACLEDA, Wing &amp; Bakong KHQR</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-10">
     <!-- Mobile Search -->
     <div class="sm:hidden relative">
-      <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+      <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
       <input
         id="gameSearchMobile"
         type="search"
-        placeholder="Search games..."
-        class="w-full pl-9 pr-4 py-2.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#B48327]"
+        aria-label="ស្វែងរកហ្គេមលើទូរស័ព្ទ"
+        placeholder="ស្វែងរកហ្គេម..."
+        class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#11192C] border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#06B6D4]"
       />
     </div>
 
-    <!-- Clean Storefront Banner -->
-    <section id="bannerContainer" class="rounded-2xl overflow-hidden border border-slate-800 bg-[#0F172A] shadow-sm">
-      <div class="p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-2.5 max-w-xl">
-          <p class="text-xs font-bold uppercase tracking-widest text-[#D4A843]">Cambodia Direct Game Top-Up</p>
-          <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Instant Top-Up with Bakong KHQR
-          </h1>
-          <p class="khmer text-zinc-300 text-sm leading-relaxed">
-            បញ្ចូលពេជ្រហ្គេមដោយផ្ទាល់តាម Player ID មិនបាច់ប្រើលេខសម្ងាត់។ ទូទាត់តាម ABA, ACLEDA, Wing ឬធនាគារណាមួយដែលគាំទ្រ KHQR។
-          </p>
+    <!-- Brand-Matched Compact Widescreen Banner Carousel (Aligns with max-w-7xl Grid) -->
+    <section id="bannerContainer" class="relative w-full rounded-2xl overflow-hidden border border-blue-500/30 bg-[#0B1120] shadow-2xl group">
+      <div class="relative min-h-[215px] sm:h-[245px] lg:h-[265px] w-full overflow-hidden">
+        <!-- Slide 1: Official Welcome Banner -->
+        <a id="bannerSlide0" href="#games" class="block absolute inset-0 transition-opacity duration-300 ease-out opacity-100 bg-gradient-to-r from-[#0B1120] via-[#131C31] to-[#172554]">
+          <div class="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#2563EB]/20 via-[#06B6D4]/10 to-transparent"></div>
+          <div class="relative z-10 h-full max-w-6xl mx-auto px-8 sm:px-14 flex items-center justify-between gap-6">
+            <div class="space-y-2 sm:space-y-2.5 max-w-xl">
+              <p class="gamer-font text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#FACC15]" data-i18n="hero1_kicker">
+                ហាងបញ្ចូលពេជ្រហ្គេមផ្លូវការនៅកម្ពុជា • ២៤/៧
+              </p>
+              <h1 class="display-font text-2xl sm:text-3xl lg:text-[2.2rem] text-white leading-[1.65]">
+                <span data-i18n="hero1_title">សូមស្វាគមន៍មកកាន់</span>
+                <span class="block mt-1.5 sm:mt-2 text-[#06B6D4] leading-[1.5]">KINGDOM <span class="text-[#FACC15]">TOPUP</span></span>
+              </h1>
+              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed" data-i18n="hero1_sub">
+                បញ្ចូលពេជ្រហ្គេមភ្លាមៗ លឿន រហ័ស ទំនុកចិត្ត ១០០% • ទូទាត់តាម ABA, ACLEDA, Wing ឬ Bakong KHQR។
+              </p>
+            </div>
+            <div class="hidden sm:flex items-center shrink-0 pr-4">
+              <img src="/static/logo.svg" alt="KINGDOM TOPUP Official Brand Mark" class="h-32 lg:h-40 w-auto object-contain" />
+            </div>
+          </div>
+        </a>
+
+        <!-- Slide 2: Official KHQR Speed & Security Banner -->
+        <a id="bannerSlide1" href="#games" class="block absolute inset-0 transition-opacity duration-300 ease-out opacity-0 pointer-events-none bg-gradient-to-r from-[#0B1120] via-[#131C31] to-[#1E1B4B]">
+          <div class="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#DC2626]/20 via-[#FACC15]/10 to-transparent"></div>
+          <div class="relative z-10 h-full max-w-6xl mx-auto px-8 sm:px-14 flex items-center justify-between gap-6">
+            <div class="space-y-2 sm:space-y-2.5 max-w-xl">
+              <p class="gamer-font text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#22D3EE]">
+                INSTANT AUTO-DELIVERY • ២៤/៧
+              </p>
+              <h2 class="display-font text-2xl sm:text-3xl lg:text-[2.2rem] text-white leading-[1.65]">
+                ទូទាត់រហ័សតាម <span class="text-[#FACC15]">Bakong KHQR</span>
+              </h2>
+              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                ផ្ទៀងផ្ទាត់ស្វ័យប្រវត្តិ ៣ វិនាទី • មិនបាច់ប្រើលេខសម្ងាត់គណនីហ្គេមឡើយ។
+              </p>
+            </div>
+            <div class="hidden sm:flex items-center gap-5 shrink-0 pr-4">
+              <img src="/static/logo.svg" alt="KINGDOM TOPUP Brand Mark" class="h-28 lg:h-32 w-auto object-contain" />
+              <div class="border-l border-white/15 pl-5 space-y-1.5">
+                <img src="https://ik.imagekit.io/mk8c3kthv/Game%20Store/khqr.svg?updatedAt=1755788493799" alt="KHQR" class="h-8 w-auto object-contain rounded" />
+                <p class="text-xs font-bold text-[#FACC15]">ស្វ័យប្រវត្តិ ២៤/៧</p>
+                <p class="text-[11px] text-slate-300">ABA • ACLEDA • Wing</p>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <button type="button" id="prevBannerBtn" aria-label="បដាមុន" class="tactile-btn z-20 absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#090E1A]/80 border border-white/15 text-white hover:border-[#FACC15] hover:text-[#FACC15] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]">
+        <i class="fas fa-chevron-left text-xs"></i>
+      </button>
+      <button type="button" id="nextBannerBtn" aria-label="បដាបន្ទាប់" class="tactile-btn z-20 absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#090E1A]/80 border border-white/15 text-white hover:border-[#FACC15] hover:text-[#FACC15] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]">
+        <i class="fas fa-chevron-right text-xs"></i>
+      </button>
+
+      <div class="z-20 absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-[#090E1A]/75 px-3 py-1.5 rounded-full border border-white/10">
+        <button type="button" data-slide="0" aria-label="ស្លាយ ១" class="banner-dot h-2 w-5 rounded-full bg-[#FACC15] transition-all cursor-pointer"></button>
+        <button type="button" data-slide="1" aria-label="ស្លាយ ២" class="banner-dot h-2 w-2 rounded-full bg-white/40 hover:bg-white/70 transition-all cursor-pointer"></button>
+      </div>
+    </section>
+
+    <!-- Popular Games Section (ហ្គេមពេញនិយម) -->
+    <section id="popularSection" class="space-y-4">
+      <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+        <h2 class="display-font text-xl sm:text-2xl text-white flex items-center gap-2.5">
+          <span class="h-7 w-7 rounded-lg bg-[#FACC15]/15 border border-[#FACC15]/35 text-[#FACC15] flex items-center justify-center text-xs"><i class="fas fa-star"></i></span>
+          <span data-i18n="sec_popular">ហ្គេមពេញនិយម</span>
+        </h2>
+        <span id="popularCountBadge" class="text-xs font-semibold text-slate-300 bg-[#11192C] border border-white/10 px-3 py-1 rounded-full tabular-nums">0 ហ្គេម</span>
+      </div>
+      <div id="popularGrid" class="game-grid"></div>
+
+      <!-- Category Divider Line -->
+      <div class="pt-5 flex items-center gap-3" aria-hidden="true">
+        <div class="h-px flex-grow bg-gradient-to-r from-transparent via-blue-500/35 to-white/15"></div>
+        <span class="h-2 w-2 rotate-45 bg-[#FACC15]/70 border border-[#FACC15]"></span>
+        <div class="h-px flex-grow bg-gradient-to-l from-transparent via-blue-500/35 to-white/15"></div>
+      </div>
+    </section>
+
+    <!-- All Games Section (ហ្គេមទាំងអស់) -->
+    <section id="games" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <h2 class="display-font text-xl sm:text-2xl text-white flex items-center gap-2.5">
+            <span class="h-7 w-7 rounded-lg bg-[#06B6D4]/15 border border-[#06B6D4]/35 text-[#06B6D4] flex items-center justify-center text-xs"><i class="fas fa-gamepad"></i></span>
+            <span data-i18n="sec_all">ហ្គេមទាំងអស់</span>
+          </h2>
+          <div id="categoryTabs" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-cat="all" class="cat-tab px-3 py-1 rounded-full text-xs font-bold bg-[#FACC15] text-[#090E1A] transition cursor-pointer" data-i18n="cat_all">ទាំងអស់</button>
+            <button type="button" data-cat="action" class="cat-tab px-3 py-1 rounded-full text-xs font-semibold bg-[#11192C] border border-white/10 text-slate-300 hover:text-white transition cursor-pointer" data-i18n="cat_action">MOBA &amp; បាញ់ប្រហារ</button>
+            <button type="button" data-cat="rpg" class="cat-tab px-3 py-1 rounded-full text-xs font-semibold bg-[#11192C] border border-white/10 text-slate-300 hover:text-white transition cursor-pointer" data-i18n="cat_rpg">RPG &amp; កីឡា</button>
+            <button type="button" data-cat="voucher" class="cat-tab px-3 py-1 rounded-full text-xs font-semibold bg-[#11192C] border border-white/10 text-slate-300 hover:text-white transition cursor-pointer" data-i18n="cat_voucher">កាត &amp; កម្មវិធី</button>
+          </div>
         </div>
-        <div class="flex items-center gap-4 bg-white/5 border border-white/10 rounded-xl p-4 shrink-0">
-          <img src="https://ik.imagekit.io/mk8c3kthv/Game%20Store/khqr.svg?updatedAt=1755788493799" alt="KHQR" class="h-10 bg-white px-2.5 py-1.5 rounded-lg" />
-          <div class="text-xs space-y-1">
-            <p class="font-bold text-white">Verified KHQR Checkout</p>
-            <p class="text-zinc-400">Auto-check every 3 seconds</p>
+        <span id="gameCountBadge" class="text-xs font-semibold text-slate-300 bg-[#11192C] border border-white/10 px-3 py-1 rounded-full tabular-nums">កំពុងដំណើរការ...</span>
+      </div>
+
+      <div id="gameGrid" class="game-grid"></div>
+      <p id="gamesEmptyState" class="hidden text-center text-slate-400 py-12 text-sm"></p>
+    </section>
+
+    <!-- Live Recent Orders Feed: Standing Latest Buyer + Running Older Buyers -->
+    <section id="liveOrdersSection" class="rounded-2xl border border-white/[0.08] bg-[#11192C]/85 p-4 sm:p-5 space-y-3 overflow-hidden">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="display-font text-base sm:text-lg text-white flex items-center gap-2">
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="sec_live">ការកម្ម៉ង់ថ្មីៗ (Live Orders)</span>
+        </h2>
+        <span class="text-[11px] font-semibold text-slate-400" data-i18n="live_sub">បច្ចុប្បន្នភាពផ្ទាល់</span>
+      </div>
+      <div class="flex flex-col md:flex-row items-stretch gap-3">
+        <div id="latestBuyerSlot" class="md:w-[290px] shrink-0"></div>
+        <div class="live-orders-viewport flex-grow overflow-hidden flex items-center">
+          <div id="liveOrdersList" class="live-orders-track text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom-Left Real-Time Buyer Popup Toast -->
+    <div id="buyerToast" class="fixed bottom-5 left-5 z-30 max-w-sm w-[calc(100vw-6rem)] sm:w-auto bg-[#11192C]/95 backdrop-blur-md border border-emerald-400/40 rounded-2xl p-3 shadow-2xl shadow-black/70 flex items-center gap-3 transition-all duration-300 opacity-0 translate-y-3 pointer-events-none">
+      <div class="relative shrink-0">
+        <img id="buyerToastIcon" src="/static/logo.svg" alt="Game" class="h-11 w-11 rounded-xl object-cover bg-[#090E1A] border border-white/10" />
+        <span class="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-emerald-500 text-[#090E1A] flex items-center justify-center text-[9px] font-bold ring-2 ring-[#11192C]">
+          <i class="fas fa-check"></i>
+        </span>
+      </div>
+      <a id="buyerToastLink" href="#games" class="min-w-0 flex-grow text-xs space-y-0.5">
+        <div class="flex items-center justify-between gap-2">
+          <p id="buyerToastTitle" class="font-bold text-white truncate"></p>
+          <span id="buyerToastPrice" class="font-bold text-[#FACC15] tabular-nums shrink-0"></span>
+        </div>
+        <p id="buyerToastMeta" class="text-[11px] text-slate-300 truncate"></p>
+      </a>
+      <button type="button" id="closeBuyerToast" aria-label="Close notification" class="text-slate-400 hover:text-white text-base font-bold px-1 cursor-pointer shrink-0">&times;</button>
+    </div>
+
+    <!-- Compact 3-Step Top-Up Guide (របៀបបញ្ចូលពេជ្រ) -->
+    <section class="rounded-2xl border border-white/[0.08] bg-[#11192C]/75 p-4 sm:p-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="flex items-center gap-3">
+          <span class="gamer-font h-8 w-8 rounded-lg bg-[#2563EB]/20 border border-[#2563EB]/40 text-[#60A5FA] font-bold text-sm flex items-center justify-center shrink-0">01</span>
+          <div class="text-xs">
+            <p class="font-bold text-white">ជ្រើសរើសហ្គេម និងកញ្ចប់</p>
+            <p class="text-slate-400 mt-0.5">ជ្រើសរើសហ្គេមដែលអ្នកចង់បញ្ចូល និងតម្លៃសមរម្យ</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="gamer-font h-8 w-8 rounded-lg bg-[#FACC15]/15 border border-[#FACC15]/35 text-[#FACC15] font-bold text-sm flex items-center justify-center shrink-0">02</span>
+          <div class="text-xs">
+            <p class="font-bold text-white">បញ្ចូល Player ID</p>
+            <p class="text-slate-400 mt-0.5">ប្រើតែ ID គណនីប៉ុណ្ណោះ មិនបាច់ប្រើលេខសម្ងាត់</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="gamer-font h-8 w-8 rounded-lg bg-[#06B6D4]/15 border border-[#06B6D4]/35 text-[#22D3EE] font-bold text-sm flex items-center justify-center shrink-0">03</span>
+          <div class="text-xs">
+            <p class="font-bold text-white">ស្កេន Bakong KHQR</p>
+            <p class="text-slate-400 mt-0.5">ផ្ទៀងផ្ទាត់ស្វ័យប្រវត្តិ និងទទួលពេជ្រភ្លាមៗ ២៤/៧</p>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Games Grid -->
-    <section id="games">
-      <div class="flex items-center justify-between mb-5">
-        <h2 class="text-lg sm:text-xl font-bold text-zinc-900">Popular Games</h2>
-        <span class="text-xs text-zinc-500">Select a game to top up</span>
-      </div>
-
-      <div id="gameGrid" class="game-grid"></div>
-      <p id="gamesEmptyState" class="hidden text-center text-zinc-500 py-12 text-sm"></p>
-    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-zinc-200 bg-white text-zinc-500 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div class="flex items-center gap-3">
-        <img src="/static/logo.png" alt="KINGDOM TOPUP Logo" class="h-8 w-8 rounded-lg" />
-        <span>© 2026 KINGDOM TOPUP. Cambodia Digital Game Store.</span>
+  <!-- Floating Bottom-Right Telegram Quick Support -->
+  <a href="https://t.me/loriyoungml" target="_blank" rel="noopener noreferrer" aria-label="ទាក់ទងជំនួយតាម Telegram" class="support-link tactile-btn fixed bottom-5 right-5 z-30 h-12 w-12 rounded-full bg-[#11192C] border-2 border-[#06B6D4] text-[#06B6D4] hover:bg-[#06B6D4] hover:text-[#090E1A] shadow-xl shadow-black/50 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]">
+    <i class="fab fa-telegram-plane text-xl"></i>
+  </a>
+
+  <!-- Frosted Textured Store Footer -->
+  <footer class="footer-textured border-t border-white/10 text-slate-400 mt-8">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-center">
+        <!-- Col 1: Brand (3 lines) -->
+        <div class="flex items-start gap-3">
+          <img src="/static/logo.svg" alt="KINGDOM TOPUP Logo" class="h-11 w-11 object-contain shrink-0 mt-0.5" />
+          <div class="space-y-0.5">
+            <p class="gamer-font text-white font-bold text-base tracking-tight uppercase">KINGDOM <span class="text-[#FACC15]">TOPUP</span></p>
+            <p class="text-xs text-slate-300">ហាងបញ្ចូលពេជ្រហ្គេម និងកូដហ្គេមរហ័សនៅកម្ពុជា</p>
+            <p class="text-[11px] text-slate-400">បញ្ជូនផ្ទាល់តាម Player ID ២៤/៧ • សុវត្ថិភាព ១០០%</p>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Links (3 lines, fills center space) -->
+        <div class="space-y-1.5 md:border-l md:border-white/10 md:pl-6">
+          <p class="text-xs font-bold text-[#FACC15] uppercase tracking-wider">សេវាកម្ម និងជំនួយ</p>
+          <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-200">
+            <button type="button" onclick="document.getElementById('openTrackNavBtn')?.click()" class="inline-flex items-center gap-1.5 hover:text-[#06B6D4] transition-colors cursor-pointer">
+              <i class="fas fa-receipt text-[#06B6D4]"></i> ពិនិត្យការកម្ម៉ង់
+            </button>
+            <a href="https://t.me/loriyoungml" target="_blank" rel="noopener noreferrer" class="support-link inline-flex items-center gap-1.5 hover:text-[#06B6D4] transition-colors">
+              <i class="fab fa-telegram-plane text-[#06B6D4]"></i> តេឡេក្រាមជំនួយ
+            </a>
+          </div>
+          <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-200">
+            <button type="button" id="openTermsBtn" class="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
+              <i class="fas fa-shield-alt text-slate-400"></i> លក្ខខណ្ឌ និងឯកជនភាព
+            </button>
+          </div>
+        </div>
+
+        <!-- Col 3: Bakong KHQR Card (Official KHQR Logo) -->
+        <div class="bg-[#090E1A]/70 backdrop-blur-md border border-white/10 rounded-xl px-4 py-3 flex items-center gap-3.5 shadow-lg md:justify-self-end w-full md:w-auto">
+          <img src="https://ik.imagekit.io/mk8c3kthv/Game%20Store/khqr.svg?updatedAt=1755788493799" alt="KHQR" class="h-8 w-auto object-contain rounded shrink-0" />
+          <div class="text-xs space-y-0.5">
+            <p class="font-bold text-white">ទូទាត់រហ័សតាម Bakong KHQR</p>
+            <p class="text-[11px] text-slate-300">ប្រើបានគ្រប់ធនាគារនៅកម្ពុជា</p>
+            <p class="text-emerald-400 font-semibold text-[11px]">ផ្ទៀងផ្ទាត់ស្វ័យប្រវត្តិ ៣ វិនាទី</p>
+          </div>
+        </div>
       </div>
-      <div class="flex items-center gap-5">
-        <button type="button" id="openTermsBtn" class="hover:text-zinc-900 transition">Terms &amp; Privacy</button>
-        <a href="https://t.me/loriyoungml" target="_blank" rel="noopener noreferrer" class="support-link hover:text-zinc-900 transition">Telegram Support</a>
+
+      <div class="border-t border-white/[0.08] pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <span>© 2026 <strong class="text-slate-200 font-semibold">KINGDOM TOPUP</strong> — រក្សាសិទ្ធិគ្រប់យ៉ាង</span>
+        <span class="text-slate-400">ហាងបញ្ចូលពេជ្រហ្គេមឌីជីថលនៅកម្ពុជា</span>
       </div>
     </div>
   </footer>
 
   <!-- Terms Modal -->
-  <div id="termsModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-zinc-200 text-zinc-600 relative">
-      <button type="button" id="closeTermsBtn" class="absolute top-3 right-4 text-zinc-400 hover:text-zinc-900 text-2xl font-bold">&times;</button>
-      <h2 class="text-lg font-bold text-zinc-900 mb-3">Privacy Policy &amp; Terms</h2>
+  <div id="termsModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-[#11192C] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-white/10 text-slate-300 relative">
+      <button type="button" id="closeTermsBtn" class="absolute top-3 right-4 text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
+      <h2 class="text-lg font-bold text-white mb-3">គោលការណ៍ឯកជនភាព និងលក្ខខណ្ឌ</h2>
       <div class="text-sm space-y-2 leading-relaxed">
-        <p><strong>1. Account Accuracy:</strong> Please verify your Player ID and Zone/Server ID before paying. Digital items cannot be reversed once delivered.</p>
-        <p><strong>2. Data Privacy:</strong> We only record your Player ID, Zone ID, and transaction ID to verify payment and deliver your order.</p>
-        <p><strong>3. Support:</strong> Contact <a href="https://t.me/loriyoungml" target="_blank" rel="noopener noreferrer" class="support-link text-[#B48327] font-semibold underline">Telegram Support</a> with your Transaction ID if you need help.</p>
+        <p><strong>១. ភាពត្រឹមត្រូវនៃគណនី៖</strong> សូមពិនិត្យ Player ID និង Zone ID ឱ្យបានត្រឹមត្រូវមុនពេលទូទាត់។ ទំនិញឌីជីថលដែលបញ្ជូនរួចមិនអាចដកវិញបានទេ។</p>
+        <p><strong>២. ឯកជនភាពទិន្នន័យ៖</strong> យើងកត់ត្រាតែ Player ID, Zone ID និងលេខប្រតិបត្តិការដើម្បីផ្ទៀងផ្ទាត់ការបង់ប្រាក់ និងបញ្ជូនពេជ្រប៉ុណ្ណោះ។</p>
+        <p><strong>៣. ជំនួយអតិថិជន៖</strong> សូមទាក់ទង <a href="https://t.me/loriyoungml" target="_blank" rel="noopener noreferrer" class="support-link text-[#FACC15] font-semibold underline">តេឡេក្រាមជំនួយ</a> ជាមួយលេខប្រតិបត្តិការ (TRX) របស់អ្នកបើត្រូវការជំនួយ។</p>
       </div>
       <div class="mt-5 text-right">
-        <button type="button" id="ackTermsBtn" class="bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold px-4 py-2 rounded-lg text-sm">Close</button>
+        <button type="button" id="ackTermsBtn" class="bg-[#DC2626] hover:bg-[#EF4444] text-white font-extrabold px-4 py-2 rounded-lg text-sm">បិទ</button>
       </div>
     </div>
   </div>
 
   <!-- Track Order Modal -->
-  <div id="trackOrderModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-zinc-200 text-zinc-700 relative">
-      <button type="button" id="closeTrackBtn" class="absolute top-3 right-4 text-zinc-400 hover:text-zinc-900 text-2xl font-bold">&times;</button>
-      <h2 class="text-lg font-bold text-zinc-900 mb-3">Track Your Order</h2>
+  <div id="trackOrderModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-[#11192C] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-white/10 text-slate-300 relative">
+      <button type="button" id="closeTrackBtn" class="absolute top-3 right-4 text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
+      <h2 class="text-lg font-bold text-white mb-3">ពិនិត្យស្ថានភាពការកម្ម៉ង់</h2>
       <form id="trackOrderForm" class="flex gap-2 mb-4">
-        <input id="trackQueryInput" type="text" placeholder="Transaction ID (TRX...) or Player ID" required class="flex-grow px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#B48327]" />
-        <button type="submit" class="bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold px-4 py-2 rounded-lg text-sm">Check</button>
+        <input id="trackQueryInput" type="text" placeholder="លេខប្រតិបត្តិការ (TRX...) ឬ Player ID" required class="flex-grow px-3 py-2 bg-[#0B1120] border border-blue-500/30 rounded-lg text-sm text-white focus:outline-none focus:border-[#FACC15]" />
+        <button type="submit" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold px-4 py-2 rounded-lg text-sm">ពិនិត្យ</button>
       </form>
       <div id="trackResults" class="space-y-2 max-h-64 overflow-y-auto text-sm"></div>
     </div>
@@ -211,56 +531,152 @@
         e.preventDefault();
         const q = document.getElementById('trackQueryInput').value.trim();
         const box = document.getElementById('trackResults');
-        box.textContent = 'Checking...';
+        box.textContent = 'កំពុងពិនិត្យ...';
         try {
           const r = await fetch(`${BACKEND_URL}/api/orders/track/${encodeURIComponent(q)}`);
           const data = await r.json();
           box.innerHTML = '';
           const list = data.orders || [];
           if (list.length === 0) {
-            box.textContent = 'No orders found for this ID.';
+            box.textContent = 'រកមិនឃើញការកម្ម៉ង់សម្រាប់លេខនេះទេ។';
             return;
           }
           list.forEach(o => {
             const card = document.createElement('div');
-            card.className = 'p-3 rounded-xl border border-zinc-200 bg-zinc-50';
+            card.className = 'p-3 rounded-xl border border-white/10 bg-[#090B10]';
             const top = document.createElement('div');
-            top.className = 'font-bold text-zinc-900';
+            top.className = 'font-bold text-white';
             top.textContent = `${o.game} • ${o.item_name} ($${Number(o.amount).toFixed(2)})`;
             const mid = document.createElement('div');
-            mid.className = 'text-xs text-zinc-500 mt-1';
-            mid.textContent = `TRX: ${o.transaction_id} • Player: ${o.player_id} • ${o.created_at_str}`;
+            mid.className = 'text-xs text-slate-400 mt-1';
+            mid.textContent = `លេខប្រតិបត្តិការ: ${o.transaction_id} • Player: ${o.player_id} • ${o.created_at_str}`;
             const st = document.createElement('div');
-            st.className = 'text-xs font-bold mt-1 ' + (o.status === 'PAID' ? 'text-emerald-600' : 'text-[#B48327]');
-            st.textContent = `Payment: ${o.status} | Delivery: ${o.fulfillment_status}`;
+            st.className = 'text-xs font-bold mt-1 ' + (o.status === 'PAID' ? 'text-emerald-400' : 'text-[#D4A843]');
+            st.textContent = `ទូទាត់: ${o.status} | បញ្ជូន: ${o.fulfillment_status}`;
             card.append(top, mid, st);
             box.appendChild(card);
           });
         } catch (err) {
-          box.textContent = 'Could not check order right now.';
+          box.textContent = 'មិនអាចពិនិត្យការកម្ម៉ង់បានទេនៅពេលនេះ។';
         }
       });
     }
 
+    // Carousel banner controller
+    let currentSlide = 0;
+    const slides = [document.getElementById('bannerSlide0'), document.getElementById('bannerSlide1')];
+    const dots = document.querySelectorAll('.banner-dot');
+    function showSlide(idx) {
+      currentSlide = (idx + slides.length) % slides.length;
+      slides.forEach((el, i) => {
+        if (!el) return;
+        el.classList.toggle('opacity-100', i === currentSlide);
+        el.classList.toggle('opacity-0', i !== currentSlide);
+        el.classList.toggle('pointer-events-none', i !== currentSlide);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('w-5', i === currentSlide);
+        dot.classList.toggle('w-2', i !== currentSlide);
+        dot.classList.toggle('bg-[#FACC15]', i === currentSlide);
+        dot.classList.toggle('bg-white/40', i !== currentSlide);
+      });
+    }
+    const prevBtn = document.getElementById('prevBannerBtn');
+    const nextBtn = document.getElementById('nextBannerBtn');
+    if (prevBtn) prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+    dots.forEach(dot => dot.addEventListener('click', () => showSlide(Number(dot.dataset.slide || 0))));
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => showSlide(currentSlide + 1), 6000);
+    }
+
+    const popularSection = document.getElementById('popularSection');
+    const popularGrid = document.getElementById('popularGrid');
     const gameGrid = document.getElementById('gameGrid');
     const gameSearch = document.getElementById('gameSearch');
     const gameSearchMobile = document.getElementById('gameSearchMobile');
     const gamesEmptyState = document.getElementById('gamesEmptyState');
     let allGames = [];
+    let activeCategory = 'all';
+    const ACTION_CODES = ['ML', 'FF', 'HOK', 'PUBG', 'MCGG', 'VALO', 'CODM', 'BLOODSTRIKE', 'WR', 'DELTAFORCE', 'ARENABREAKOUT'];
+    const RPG_CODES = ['ROBLOX', 'GENSHIN', 'COC', 'FCMOBILE', 'EFOOTBALL', 'HSR', 'WUWA', 'ZZZ', '8BALL'];
+    const VOUCHER_CODES = ['ROBLOX_GC', 'TELEGRAM', 'STEAM', 'GOOGLEPLAY'];
+
+    function buildGameCard(game) {
+      const card = document.createElement('a');
+      card.href = `topup.html?game=${encodeURIComponent(game.slug)}`;
+      card.className = 'game-card group';
+
+      const thumbWrap = document.createElement('div');
+      thumbWrap.className = 'game-thumb-wrap';
+
+      const img = document.createElement('img');
+      img.src = game.icon;
+      img.alt = game.name;
+      img.className = 'game-thumb';
+
+      thumbWrap.appendChild(img);
+      if (['ROBLOX_GC', 'STEAM', 'GOOGLEPLAY'].includes((game.code || '').toUpperCase())) {
+        const gcBadge = document.createElement('span');
+        gcBadge.className = 'gamer-font absolute top-2 right-2 px-2 py-0.5 rounded-md bg-[#FACC15] text-[#090E1A] text-[10px] font-extrabold uppercase tracking-wider shadow';
+        gcBadge.textContent = 'GIFT CARD';
+        thumbWrap.appendChild(gcBadge);
+      }
+
+      const body = document.createElement('div');
+      body.className = 'pt-2.5 pb-1 px-1 flex flex-col items-center text-center gap-2 flex-grow justify-between';
+
+      const title = document.createElement('h3');
+      title.className = 'gamer-font font-bold text-white text-xs sm:text-sm leading-snug line-clamp-1 group-hover:text-[#FACC15] transition-colors';
+      title.textContent = game.name;
+
+      const btn = document.createElement('span');
+      btn.className = 'w-full py-1.5 rounded-lg bg-[#090E1A] border border-white/10 group-hover:bg-[#FACC15] group-hover:border-[#FACC15] group-hover:text-[#090E1A] text-slate-200 text-xs font-bold tracking-wide transition-colors';
+      btn.textContent = (window.ktLang === 'en') ? 'TOP UP' : 'បញ្ចូលពេជ្រ';
+
+      body.append(title, btn);
+      card.append(thumbWrap, body);
+      return card;
+    }
 
     function renderGames(filterText) {
       if (!gameGrid) return;
       const query = (filterText || '').trim().toLowerCase();
-      const filtered = allGames.filter(g =>
-        g.name.toLowerCase().includes(query) ||
-        g.currency_unit.toLowerCase().includes(query) ||
-        g.code.toLowerCase().includes(query)
-      );
+      const filtered = allGames.filter(g => {
+        const matchesSearch =
+          g.name.toLowerCase().includes(query) ||
+          g.currency_unit.toLowerCase().includes(query) ||
+          g.code.toLowerCase().includes(query);
+        if (!matchesSearch) return false;
+        const code = (g.code || '').toUpperCase();
+        if (activeCategory === 'action') return ACTION_CODES.includes(code);
+        if (activeCategory === 'rpg') return RPG_CODES.includes(code);
+        if (activeCategory === 'voucher') return VOUCHER_CODES.includes(code);
+        return true;
+      });
+
+      // Popular section only shown when not actively searching
+      if (popularSection && popularGrid) {
+        if (query || allGames.length === 0) {
+          popularSection.classList.add('hidden');
+        } else {
+          const popularCodes = ['ML', 'FF', 'HOK', 'PUBG', 'MCGG', 'CODM'];
+          const popular = allGames.filter(g => popularCodes.includes((g.code || '').toUpperCase()));
+          const list = popular.length > 0 ? popular.slice(0, 6) : allGames.slice(0, 6);
+          popularGrid.innerHTML = '';
+          list.forEach(g => popularGrid.appendChild(buildGameCard(g)));
+          const popCount = document.getElementById('popularCountBadge');
+          if (popCount) popCount.textContent = window.ktLang === 'en' ? `${list.length} games` : `${list.length} ហ្គេម`;
+          popularSection.classList.remove('hidden');
+        }
+      }
 
       gameGrid.innerHTML = '';
+      const countEl = document.getElementById('gameCountBadge');
+      if (countEl) countEl.textContent = window.ktLang === 'en' ? `${filtered.length} games` : `${filtered.length} ហ្គេម`;
       if (filtered.length === 0) {
         if (gamesEmptyState) {
-          gamesEmptyState.textContent = query ? `No games found matching "${filterText}".` : 'No games available right now.';
+          gamesEmptyState.textContent = query ? `រកមិនឃើញហ្គេម "${filterText}" ទេ។` : 'មិនទាន់មានហ្គេមនៅឡើយទេ។';
           gamesEmptyState.classList.remove('hidden');
         }
         return;
@@ -268,35 +684,7 @@
       if (gamesEmptyState) gamesEmptyState.classList.add('hidden');
 
       filtered.forEach(game => {
-        const card = document.createElement('a');
-        card.href = `topup.html?game=${encodeURIComponent(game.slug)}`;
-        card.className = 'game-card';
-
-        const img = document.createElement('img');
-        img.src = game.icon;
-        img.alt = game.name;
-        img.className = 'game-thumb';
-
-        const body = document.createElement('div');
-        body.className = 'p-3.5 flex items-center justify-between gap-2';
-
-        const textWrap = document.createElement('div');
-        const title = document.createElement('h3');
-        title.className = 'font-bold text-zinc-900 text-sm sm:text-base leading-snug';
-        title.textContent = game.name;
-
-        const sub = document.createElement('p');
-        sub.className = 'text-xs text-zinc-500 mt-0.5';
-        sub.textContent = game.currency_unit;
-        textWrap.append(title, sub);
-
-        const arrow = document.createElement('span');
-        arrow.className = 'text-xs font-bold text-[#B48327] shrink-0';
-        arrow.textContent = 'Top Up →';
-
-        body.append(textWrap, arrow);
-        card.append(img, body);
-        gameGrid.appendChild(card);
+        gameGrid.appendChild(buildGameCard(game));
       });
     }
 
@@ -319,6 +707,19 @@
       if (el) el.addEventListener('input', function() { renderGames(this.value); });
     });
 
+    document.querySelectorAll('.cat-tab').forEach(btn => {
+      btn.addEventListener('click', function() {
+        activeCategory = this.dataset.cat || 'all';
+        document.querySelectorAll('.cat-tab').forEach(b => {
+          const isActive = b === this;
+          b.className = isActive
+            ? 'cat-tab px-3 py-1 rounded-full text-xs font-bold bg-[#FACC15] text-[#090E1A] transition cursor-pointer'
+            : 'cat-tab px-3 py-1 rounded-full text-xs font-semibold bg-[#11192C] border border-white/10 text-slate-300 hover:text-white transition cursor-pointer';
+        });
+        renderGames((gameSearch && gameSearch.value) || (gameSearchMobile && gameSearchMobile.value) || '');
+      });
+    });
+
     async function applyStoreConfig() {
       try {
         const res = await fetch(`${BACKEND_URL}/api/store-config`);
@@ -327,7 +728,13 @@
         if (cfg.store_name) {
           document.title = `${cfg.store_name} — Cambodia Game Store`;
           const titleEl = document.getElementById('storeTitle');
-          if (titleEl) titleEl.textContent = cfg.store_name;
+          if (titleEl) {
+            if (cfg.store_name.toUpperCase() === 'KINGDOM TOPUP') {
+              titleEl.innerHTML = 'KINGDOM <span class="text-[#FACC15]">TOPUP</span>';
+            } else {
+              titleEl.textContent = cfg.store_name;
+            }
+          }
         }
         if (cfg.logo_url) {
           document.querySelectorAll('img[alt*="Logo"]').forEach(img => { img.src = cfg.logo_url; });
@@ -335,10 +742,12 @@
         if (cfg.support_url) {
           document.querySelectorAll('.support-link').forEach(a => { a.href = cfg.support_url; });
         }
-        const cols = [2, 3, 4].includes(Number(cfg.grid_cols)) ? Number(cfg.grid_cols) : 4;
-        const styleOverride = document.createElement('style');
-        styleOverride.textContent = `@media (min-width: 1024px) { .game-grid { grid-template-columns: repeat(${cols}, minmax(0, 1fr)) !important; } }`;
-        document.head.appendChild(styleOverride);
+        const rawCols = Number(cfg.grid_cols);
+        if ([2, 3].includes(rawCols)) {
+          const styleOverride = document.createElement('style');
+          styleOverride.textContent = `@media (min-width: 1024px) { .game-grid { grid-template-columns: repeat(${rawCols}, minmax(0, 1fr)) !important; } }`;
+          document.head.appendChild(styleOverride);
+        }
 
         const bannerEl = document.getElementById('bannerContainer');
         if (bannerEl && cfg.show_banner === false) bannerEl.classList.add('hidden');
@@ -347,8 +756,233 @@
       }
     }
 
+    const I18N = {
+      km: {
+        nav_install: 'ដំឡើង App',
+        nav_track: 'ពិនិត្យការកម្ម៉ង់',
+        nav_support: 'ជំនួយ',
+        hero1_kicker: 'ហាងបញ្ចូលពេជ្រហ្គេមផ្លូវការនៅកម្ពុជា • ២៤/៧',
+        hero1_title: 'សូមស្វាគមន៍មកកាន់',
+        hero1_sub: 'បញ្ចូលពេជ្រហ្គេមភ្លាមៗ លឿន រហ័ស ទំនុកចិត្ត ១០០% • ទូទាត់តាម ABA, ACLEDA, Wing ឬ Bakong KHQR។',
+        sec_popular: 'ហ្គេមពេញនិយម',
+        sec_all: 'ហ្គេមទាំងអស់',
+        cat_all: 'ទាំងអស់',
+        cat_action: 'MOBA & បាញ់ប្រហារ',
+        cat_rpg: 'RPG & កីឡា',
+        cat_voucher: 'កាត & កម្មវិធី',
+        sec_live: 'ការកម្ម៉ង់ថ្មីៗ (Live Orders)',
+        live_sub: 'បច្ចុប្បន្នភាពរៀងរាល់ ១៥ វិនាទី',
+      },
+      en: {
+        nav_install: 'Install App',
+        nav_track: 'Track Order',
+        nav_support: 'Support',
+        hero1_kicker: 'OFFICIAL CAMBODIA GAME STORE • 24/7',
+        hero1_title: 'Welcome to',
+        hero1_sub: 'Instant game diamond top-ups with 100% trust • Pay via ABA, ACLEDA, Wing, or Bakong KHQR.',
+        sec_popular: 'Popular Games',
+        sec_all: 'All Games',
+        cat_all: 'All',
+        cat_action: 'MOBA & Shooters',
+        cat_rpg: 'RPG & Sports',
+        cat_voucher: 'Gift Cards & Apps',
+        sec_live: 'Live Orders',
+        live_sub: 'Updates every 15s',
+      }
+    };
+    window.ktLang = localStorage.getItem('kt_lang') === 'en' ? 'en' : 'km';
+    function applyLang(lang) {
+      window.ktLang = lang;
+      localStorage.setItem('kt_lang', lang);
+      document.documentElement.lang = lang;
+      const dict = I18N[lang] || I18N.km;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const lbl = document.getElementById('langToggleLabel');
+      if (lbl) lbl.textContent = lang === 'en' ? 'EN' : 'ខ្មែរ';
+      if (gameSearch) gameSearch.placeholder = lang === 'en' ? 'Search games (MLBB, Free Fire, PUBG...)' : 'ស្វែងរកហ្គេម (MLBB, Free Fire, PUBG...)';
+      if (gameSearchMobile) gameSearchMobile.placeholder = lang === 'en' ? 'Search games...' : 'ស្វែងរកហ្គេម...';
+      if (allGames.length > 0) renderGames((gameSearch && gameSearch.value) || (gameSearchMobile && gameSearchMobile.value) || '');
+      if (typeof renderLiveOrders === 'function') renderLiveOrders(lastLiveOrders);
+    }
+    const langBtn = document.getElementById('langToggleBtn');
+    if (langBtn) {
+      langBtn.addEventListener('click', () => applyLang(window.ktLang === 'km' ? 'en' : 'km'));
+    }
+
+    let lastLiveOrders = [];
+    const SAMPLE_LIVE_ORDERS = [
+      { game: 'Mobile Legends', item_name: 'Weekly Diamond Pass', masked_player: '84***19', amount: 1.39, status: 'PAID', offsetSec: 14 },
+      { game: 'Free Fire', item_name: '210 Diamonds', masked_player: '26***43', amount: 1.85, status: 'PAID', offsetSec: 52 },
+      { game: 'PUBG Mobile', item_name: '325 UC', masked_player: '51***82', amount: 4.60, status: 'PAID', offsetSec: 118 },
+      { game: 'Mobile Legends', item_name: '86 Diamonds', masked_player: '39***07', amount: 1.18, status: 'PAID', offsetSec: 175 },
+      { game: 'Honor of Kings', item_name: 'Weekly Card Plus', masked_player: '71***64', amount: 2.69, status: 'PAID', offsetSec: 240 },
+      { game: 'Roblox', item_name: '400 Robux', masked_player: 'si***kh', amount: 4.80, status: 'PAID', offsetSec: 315 },
+      { game: 'Delta Force', item_name: '300 Delta Coins', masked_player: '63***77', amount: 4.50, status: 'PAID', offsetSec: 390 },
+      { game: 'EA FC Mobile', item_name: '520 FC Points', masked_player: '95***28', amount: 4.60, status: 'PAID', offsetSec: 470 },
+      { game: 'Free Fire', item_name: 'Weekly Membership', masked_player: '48***53', amount: 1.45, status: 'PAID', offsetSec: 540 },
+      { game: 'Mobile Legends', item_name: '172 Diamonds', masked_player: '16***90', amount: 2.29, status: 'PAID', offsetSec: 615 },
+      { game: 'PUBG Mobile', item_name: '60 UC', masked_player: '59***14', amount: 0.92, status: 'PAID', offsetSec: 700 },
+      { game: 'Telegram Premium', item_name: 'Premium 3 Months', masked_player: '@v***ha', amount: 12.50, status: 'PAID', offsetSec: 790 },
+      { game: 'Genshin Impact', item_name: 'Welkin Moon', masked_player: '81***36', amount: 4.45, status: 'PAID', offsetSec: 880 },
+      { game: 'Blood Strike', item_name: 'Strike Pass Elite', masked_player: '72***51', amount: 4.35, status: 'PAID', offsetSec: 960 },
+    ];
+    let activeFeed = SAMPLE_LIVE_ORDERS.slice(0, 8);
+    function fmtTimeAgo(sec) {
+      if (sec < 60) return window.ktLang === 'en' ? `${sec}s ago` : `${sec} វិនាទីមុន`;
+      const mins = Math.floor(sec / 60);
+      return window.ktLang === 'en' ? `${mins}m ago` : `${mins} នាទីមុន`;
+    }
+    const latestBuyerSlot = document.getElementById('latestBuyerSlot');
+    const liveOrdersList = document.getElementById('liveOrdersList');
+    function renderLiveOrders(orders) {
+      if (!liveOrdersList) return;
+      liveOrdersList.innerHTML = '';
+      if (latestBuyerSlot) latestBuyerSlot.innerHTML = '';
+      const realList = Array.isArray(orders) ? orders : [];
+      const fallbackList = activeFeed.map(s => ({
+        ...s,
+        created_at_str: fmtTimeAgo(s.offsetSec),
+      }));
+      const displayList = realList.length >= 8 ? realList.slice(0, 8) : realList.concat(fallbackList).slice(0, 8);
+      function makeOrderCard(o, isLatest) {
+        const row = document.createElement('div');
+        row.className = isLatest
+          ? 'h-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#090E1A] border border-[#FACC15]/50 shadow-md' + (o._justArrived ? ' order-pop-in' : '')
+          : 'w-[240px] shrink-0 flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#090E1A]/85 border border-white/[0.08]';
+        const left = document.createElement('div');
+        left.className = 'min-w-0';
+        const title = document.createElement('p');
+        title.className = 'font-bold text-white truncate text-xs';
+        title.textContent = `${o.game} • ${o.item_name}`;
+        const meta = document.createElement('p');
+        meta.className = 'text-[11px] text-slate-400 truncate';
+        meta.textContent = `ID ${o.masked_player} • ${o.created_at_str}`;
+        left.append(title, meta);
+
+        const right = document.createElement('div');
+        right.className = 'text-right shrink-0';
+        const price = document.createElement('p');
+        price.className = 'font-bold text-[#FACC15] tabular-nums text-xs';
+        price.textContent = `$${Number(o.amount).toFixed(2)}`;
+        const badge = document.createElement('span');
+        const isPaid = o.status === 'PAID';
+        badge.className = 'text-[10px] font-bold ' + (isPaid ? 'text-emerald-400' : 'text-amber-400');
+        badge.textContent = isPaid ? (window.ktLang === 'en' ? 'PAID' : 'បានបង់') : (window.ktLang === 'en' ? 'PENDING' : 'រង់ចាំ');
+        right.append(price, badge);
+
+        row.append(left, right);
+        return row;
+      }
+      if (displayList.length > 0 && latestBuyerSlot) {
+        latestBuyerSlot.appendChild(makeOrderCard(displayList[0], true));
+      }
+      const olderList = displayList.slice(1);
+      olderList.forEach(o => liveOrdersList.appendChild(makeOrderCard(o, false)));
+      olderList.forEach(o => {
+        const clone = makeOrderCard(o, false);
+        clone.setAttribute('aria-hidden', 'true');
+        liveOrdersList.appendChild(clone);
+      });
+    }
+
+    const buyerToast = document.getElementById('buyerToast');
+    const buyerToastIcon = document.getElementById('buyerToastIcon');
+    const buyerToastLink = document.getElementById('buyerToastLink');
+    const buyerToastTitle = document.getElementById('buyerToastTitle');
+    const buyerToastPrice = document.getElementById('buyerToastPrice');
+    const buyerToastMeta = document.getElementById('buyerToastMeta');
+    const closeBuyerToast = document.getElementById('closeBuyerToast');
+    let toastHideTimer = null;
+    let toastDismissed = false;
+    if (closeBuyerToast && buyerToast) {
+      closeBuyerToast.addEventListener('click', () => {
+        toastDismissed = true;
+        buyerToast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      });
+    }
+    function showBuyerPopup(o) {
+      if (!buyerToast || !buyerToastTitle || !buyerToastMeta || toastDismissed) return;
+      const matched = allGames.find(g => g.name.toLowerCase() === String(o.game || '').toLowerCase() || g.code.toLowerCase() === String(o.game || '').toLowerCase());
+      if (buyerToastIcon) buyerToastIcon.src = matched ? matched.icon : '/static/logo.svg';
+      if (buyerToastLink) buyerToastLink.href = matched ? `topup.html?game=${encodeURIComponent(matched.slug)}` : '#games';
+      buyerToastTitle.textContent = `${o.game} • ${o.item_name}`;
+      if (buyerToastPrice) buyerToastPrice.textContent = `$${Number(o.amount).toFixed(2)}`;
+      buyerToastMeta.textContent = window.ktLang === 'en'
+        ? `ID ${o.masked_player} • Paid just now via KHQR`
+        : `ID ${o.masked_player} • ទូទាត់ជោគជ័យតាម KHQR មុននេះបន្តិច`;
+      buyerToast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      clearTimeout(toastHideTimer);
+      toastHideTimer = setTimeout(() => {
+        buyerToast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 4500);
+    }
+
+    let lastPickedIdx = -1;
+    let popupCount = 0;
+    function scheduleNextBuyer() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const delay = 28000 + Math.floor(Math.random() * 17000);
+      setTimeout(() => {
+        let idx = Math.floor(Math.random() * SAMPLE_LIVE_ORDERS.length);
+        if (idx === lastPickedIdx) idx = (idx + 1) % SAMPLE_LIVE_ORDERS.length;
+        lastPickedIdx = idx;
+        const base = SAMPLE_LIVE_ORDERS[idx];
+        activeFeed = activeFeed.map(item => ({ ...item, offsetSec: item.offsetSec + Math.round(delay / 1000), _justArrived: false }));
+        const fresh = { ...base, offsetSec: 3, _justArrived: true };
+        activeFeed.unshift(fresh);
+        if (activeFeed.length > 8) activeFeed.pop();
+        renderLiveOrders(lastLiveOrders);
+        if (popupCount < 4) {
+          popupCount += 1;
+          showBuyerPopup(fresh);
+        }
+        scheduleNextBuyer();
+      }, delay);
+    }
+    setTimeout(() => {
+      popupCount = 1;
+      showBuyerPopup({ ...activeFeed[0], offsetSec: 4 });
+      scheduleNextBuyer();
+    }, 5000);
+    async function loadLiveOrders() {
+      try {
+        const res = await fetch(`${BACKEND_URL}/api/orders/recent`);
+        if (!res.ok) return;
+        const data = await res.json();
+        lastLiveOrders = Array.isArray(data.orders) ? data.orders : [];
+        renderLiveOrders(lastLiveOrders);
+      } catch (e) { /* silent refresh */ }
+    }
+
+    applyLang(window.ktLang);
     applyStoreConfig();
     loadGames();
+    loadLiveOrders();
+    setInterval(loadLiveOrders, 15000);
+
+    // PWA Service Worker & Install App prompt
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById('installAppBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installBtn) installBtn.classList.remove('hidden');
+    });
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installBtn.classList.add('hidden');
+      });
+    }
   });
   </script>
 </body>
